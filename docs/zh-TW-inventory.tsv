@@ -1018,7 +1018,7 @@ b0b4b43cc5	Questionable/Controller/CommandHandler.cs	137	translate	P0	/qst stop 
 dc4024c7f6	Questionable/Controller/CommandHandler.cs	140	translate	P0	/qst do - clears the highlighted quest in the debug overlay (requires debug overlay to be enabled)	overlay=覆蓋層#glossary	/qst do - 清除除錯覆蓋層中標示的任務（需要啟用除錯覆蓋層）	
 ee3884978c	Questionable/Controller/CommandHandler.cs	141	translate	P0	/qst next <questId> - sets the next quest to do (or clears it if no questId is specified)		/qst next <questId> - 設定下一個要進行的任務（未指定 questId 時清除）	
 727947e367	Questionable/Controller/CommandHandler.cs	142	translate	P0	/qst sim <questId> [sequence] [step] - simulates the specified quest (or clears it if no questId is specified)		/qst sim <questId> [sequence] [step] - 模擬指定的任務（未指定 questId 時清除）	
-7ff89dd827	Questionable/Controller/CommandHandler.cs	143	translate	P0	/qst which - shows all quests starting with your selected target		/qst which - 顯示所有從你所選目標開始的任務	
+7ff89dd827	Questionable/Controller/CommandHandler.cs	143	translate	P0	/qst which - shows all quests starting with your selected target		/qst which - 顯示所有可從你選定的目標接取的任務	
 74611c500e	Questionable/Controller/CommandHandler.cs	144	translate	P0	/qst zone - shows all quests starting in the current zone (only includes quests with a known quest path, and currently visible unaccepted quests)	zone=區域#glossary	/qst zone - 顯示所有在目前區域開始的任務（只包含有已知任務路徑的任務，以及目前可見且尚未接受的任務）	
 b9431f7f7b	Questionable/Controller/CommandHandler.cs	145	translate	P0	/qst journal - toggles the Journal Progress window	Journal=日誌#Addon:450:0	/qst journal - 切換日誌進度視窗	
 faa78dbde0	Questionable/Controller/CommandHandler.cs	146	translate	P0	/qst priority - toggles the Priority window		/qst priority - 切換優先順序視窗	
@@ -1063,7 +1063,7 @@ c815fcd1b1	Questionable/Controller/CommandHandler.cs	280	translate	P0	New unlock
 1c18a9818c	Questionable/Controller/CommandHandler.cs	283	translate	P0	Could not query unlock links.		無法查詢 unlock link。	
 4313d56c3e	Questionable/Controller/CommandHandler.cs	288	preserve	-	taxi			
 fde21805f1	Questionable/Controller/CommandHandler.cs	301	preserve	-	{0} ({1})			
-021916a64a	Questionable/Controller/CommandHandler.cs	305	translate	P0	Locked taxi stands:	Locked=未開放#Addon:12218:0	未開放的陸行鳥搬運站：	
+021916a64a	Questionable/Controller/CommandHandler.cs	305	translate	P0	Locked taxi stands:	Locked=未開放#Addon:12218:0	未開放的陸行鳥運輸站：	
 d6840c14e3	Questionable/Controller/CommandHandler.cs	307	preserve	-	- {0}			
 429f8b574b	Questionable/Controller/CommandHandler.cs	311	preserve	-	festivals			
 821212937c	Questionable/Controller/CommandHandler.cs	321	preserve	-	{0}({1})			
@@ -1094,7 +1094,7 @@ d7940ec5f9	Questionable/Controller/CommandHandler.cs	435	translate	P0	No		否
 8a705ccb7d	Questionable/Controller/ContextMenuController.cs	103	preserve	-	SatisfactionSupply			
 37b8774d05	Questionable/Controller/ContextMenuController.cs	122	log	-	No gathering point found for {ClassJob}.			
 53a45e3d8e	Questionable/Controller/ContextMenuController.cs	142	translate	P1	{0} not unlocked		{0} 尚未解鎖	
-9d738f6e70	Questionable/Controller/ContextMenuController.cs	144	translate	P1	No allowances	allowances=受理限額#Addon:456:0	受理限額不足	
+9d738f6e70	Questionable/Controller/ContextMenuController.cs	144	translate	P1	No allowances	allowances=受理限額#Addon:456:0	沒有剩餘受理限額	
 e08de37033	Questionable/Controller/ContextMenuController.cs	146	translate	P1	Inventory full	!Inventory=物品#Addon:520:0;!Inventory=打開物品欄#Addon:1386:0;!Inventory=所持數量#Addon:3472:0;!Inventory=背包#Addon:12209:0;!Inventory=持有數量#Addon:12564:0;!Inventory=道具#Addon:12584:0	物品欄已滿	
 65e550748e	Questionable/Controller/ContextMenuController.cs	148	translate	P1	Can't be used while interacting		互動中無法使用	
 c877c43c05	Questionable/Controller/ContextMenuController.cs	151	translate	P1	{0} with Questionable		使用 Questionable {0}	
@@ -1794,7 +1794,7 @@ d3674d8a9a	Questionable/Controller/Steps/Shared/WaitAtEnd.cs	282	preserve	-	EndA
 927a8f4374	Questionable/Controller/Steps/TaskCreator.cs	44	translate	P0	<no reason specified>		<未指定原因>	
 b8fdafadff	Questionable/Controller/Steps/TaskCreator.cs	45	translate	P0	The quest '{0}' has been marked as Disabled for the following reason: {1}		任務「{0}」已被標記為停用，原因如下：{1}	
 8c4b91538f	Questionable/Controller/Steps/TaskCreator.cs	47	translate	P0	We recommend you complete this quest manually, as the provided path may not run successfully.		建議你手動完成此任務，因為提供的路徑可能無法順利執行。	
-e54cb09915	Questionable/Controller/Steps/TaskCreator.cs	49	translate	P0	Thank you for your patience as we expand QST's support to include this quest in a future update.		感謝你耐心等候，我們將在未來的更新中擴充 QST 對此任務的支援。	
+e54cb09915	Questionable/Controller/Steps/TaskCreator.cs	49	translate	P0	Thank you for your patience as we expand QST's support to include this quest in a future update.		感謝你耐心等候。我們將在未來的更新中擴充 QST 的支援範圍，納入此任務。	
 27af0f6ce3	Questionable/Controller/Steps/TaskCreator.cs	58	translate	P0	Path for quest '{0}' ({1}) does not contain sequence {2}, please report this: https://github.com/PunishXIV/Questionable/discussions/20		任務「{0}」（{1}）的路徑不包含階段 {2}，請回報：https://github.com/PunishXIV/Questionable/discussions/20	
 c8f3bdd294	Questionable/Controller/Steps/TaskCreator.cs	81	log	-	Factory {FactoryName} created Task {TaskNames}			
 3fee920fd8	Questionable/Controller/Steps/TaskCreator.cs	82	preserve	-	, 			
@@ -2022,7 +2022,7 @@ c3d30d81b7	Questionable/Functions/GameFunctions.cs	538	preserve	-	DataId
 6a8519b1c3	Questionable/Functions/GameFunctions.cs	566	log	-	Unlocked unlock links: {UnlockedUnlockLinks}			
 bbd4310b52	Questionable/Functions/GameFunctions.cs	566	preserve	-	, 			
 5f9bde57a4	Questionable/Functions/QuestFunctions.cs	125	translate	P0	This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n	White Wolf Gate=白狼門#PlaceName:88:0;Gridania=Gridania#Addon:1576:0;Gridania=格里達尼亞#Addon:1577:0;aethernet shards=簡易乙太之光#EObjName:2003395:0	此任務會使用白狼門，需要你解鎖格里達尼亞的所有簡易乙太之光。\n	
-262dc71aa0	Questionable/Functions/QuestFunctions.cs	126	translate	P0	"This should have happened as part of the quest ""Close To Home"" if starting in Gridania, or ""The Ul'dahn/Lominsan Envoy"" for the other cities.\n"	Close to Home=冒險者入門#Quest:65621:0;Gridania=Gridania#Addon:1576:0;Gridania=格里達尼亞#Addon:1577:0	如果從格里達尼亞開始，這應該在任務「冒險者入門」中完成；其他城市則是「The Ul'dahn/Lominsan Envoy」。\n	Ul'dahn/Lominsan Envoy are two quests with no single name; kept as in the source
+262dc71aa0	Questionable/Functions/QuestFunctions.cs	126	translate	P0	"This should have happened as part of the quest ""Close To Home"" if starting in Gridania, or ""The Ul'dahn/Lominsan Envoy"" for the other cities.\n"	Close to Home=冒險者入門#Quest:65621:0;Gridania=Gridania#Addon:1576:0;Gridania=格里達尼亞#Addon:1577:0	如果從格里達尼亞開始，應在「冒險者入門」任務中完成；若從其他城市開始，則應在「海都與森都」或「森都與沙都」任務中完成。\n	Ul'dahn/Lominsan Envoy are two quests with no single name; kept as in the source
 2462d5dca8	Questionable/Functions/QuestFunctions.cs	127	translate	P0	Please unlock the aethernet shards, or complete the current quest sequence manually before continuing.	aethernet shards=簡易乙太之光#EObjName:2003395:0	請解鎖這些簡易乙太之光，或在繼續之前手動完成目前的任務階段。	
 07be2b5c0a	Questionable/Functions/QuestFunctions.cs	281	preserve	-	QuestRedoHud			
 05d7af3894	Questionable/Functions/QuestFunctions.cs	293	log	-	NG+			
@@ -2039,7 +2039,7 @@ df9e0e81e4	Questionable/Functions/QuestFunctions.cs	358	log	-	Not readdy to acce
 61f1e6aac2	Questionable/Functions/QuestFunctions.cs	364	log	-	In loading screen			
 1848223770	Questionable/Functions/QuestFunctions.cs	369	log	-	Low level			
 d9d150b463	Questionable/Functions/QuestFunctions.cs	422	translate	P1	Unknown quest		未知的任務	
-4be68d1ef5	Questionable/Functions/QuestFunctions.cs	426	translate	P1	No sequence 0 with steps		階段 0 沒有步驟	
+4be68d1ef5	Questionable/Functions/QuestFunctions.cs	426	translate	P1	No sequence 0 with steps		沒有包含步驟的階段 0	
 668b9f945b	Questionable/Functions/QuestFunctions.cs	433	translate	P1	Teleport not unlocked	Teleport=傳送#Addon:186:0	傳送尚未解鎖	
 c41736d68c	Questionable/Functions/QuestFunctions.cs	436	translate	P1	Can't teleport to start		無法傳送到起點	
 19e94b03c6	Questionable/Functions/QuestFunctions.cs	441	translate	P1	Not enough gil, estimated cost: {0}{1}		Gil 不足，預估費用：{0}{1}	
@@ -2103,7 +2103,7 @@ e3fe77b225	Questionable/Model/QuestProgressInfo.cs	37	preserve	-	)
 279989b156	Questionable/Model/QuestProgressInfo.cs	44	preserve	-	   			
 3e1ad36762	Questionable/Model/QuestProgressInfo.cs	54	log	-	QW: {0}			
 a4619a66f9	Questionable/Questionable.json	4	hardcoded	P0	A tiny quest helper plugin.	plugin=插件#glossary	小巧的任務輔助插件。	
-e54fe03f89	Questionable/Questionable.json	5	hardcoded	P0	A tiny little quest helper plugin, which does quests for you automatically where possible. Uses navmesh to automatically walk to all quest waypoints, and tries to automatically complete all steps along the way (excluding dungeons, single player duties and combat).\n\nNot all quests are supported, check the discord or git repository for an up-to-date list.\n\nRequired Plugins: vnavmesh, TextAdvance, Lifestream	plugin=插件#glossary	小巧的任務輔助插件，會在可能時自動替你完成任務。使用 navmesh 自動走到所有任務路徑點，並嘗試自動完成沿途的所有步驟（不包含迷宮、單人副本與戰鬥）。\n\n並非所有任務都受支援，最新清單請查看 Discord 或 git 原始碼庫。\n\n必要插件：vnavmesh、TextAdvance、Lifestream	
+e54fe03f89	Questionable/Questionable.json	5	hardcoded	P0	A tiny little quest helper plugin, which does quests for you automatically where possible. Uses navmesh to automatically walk to all quest waypoints, and tries to automatically complete all steps along the way (excluding dungeons, single player duties and combat).\n\nNot all quests are supported, check the discord or git repository for an up-to-date list.\n\nRequired Plugins: vnavmesh, TextAdvance, Lifestream	plugin=插件#glossary	小巧的任務輔助插件，會在可行的情況下自動替你完成任務。使用 navmesh 自動走到所有任務路徑點，並嘗試自動完成沿途的所有步驟（不包含迷宮、單人副本與戰鬥）。\n\n並非所有任務都受支援，最新清單請查看 Discord 或 git 原始碼庫。\n\n必要插件：vnavmesh、TextAdvance、Lifestream	
 a5c45093bc	Questionable/QuestionablePlugin.cs	110	translate	P0	Unable to load plugin, check /xllog for details	plugin=插件#glossary	無法載入插件，詳情請查看 /xllog	
 3adabcd5c5	Questionable/QuestionablePlugin.cs	110	preserve	-	Questionable			
 7dc0c8d83c	Questionable/Validation/QuestValidator.cs	24	log	-	Validators: {Validators}			
@@ -2152,23 +2152,23 @@ aa7ba3b862	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	20	tran
 c2339fc0eb	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	25	translate	P1	Enabling any option here may cause unexpected behavior. Use at your own risk.		啟用此處任何選項都可能造成非預期的行為，使用風險自負。	
 00a73941c8	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	30	translate	P1	Enable debug overlay	overlay=覆蓋層#glossary	啟用除錯覆蓋層	
 0187171e46	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	41	translate	P1	Enable combat data overlay	overlay=覆蓋層#glossary	啟用戰鬥資料覆蓋層	
-54ac83deec	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	50	translate	P1	Highlight NPCs related to the current quest sequence	NPCs=NPC#glossary	標示與目前任務階段相關的 NPC	
-40d78240f6	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	64	translate	P1	Highlight Color		標示顏色	
-10433e677b	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	73	translate	P1	Disable flying (even if unlocked for the zone)	zone=區域#glossary	停用飛行（即使該區域已解鎖）	
+54ac83deec	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	50	translate	P1	Highlight NPCs related to the current quest sequence	NPCs=NPC#glossary;highlight=標示#glossary	標示與目前任務階段相關的 NPC	
+40d78240f6	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	64	translate	P1	Highlight Color	highlight=標示#glossary	標示顏色	
+10433e677b	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	73	translate	P1	Disable flying (even if unlocked for the zone)	zone=區域#glossary	停用飛行（即使已解鎖該區域的飛行功能）	
 b4cbc19e60	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	80	translate	P1	Draw additional status information	!Draw=不分勝負#Addon:4748:0;!Draw=平局#Addon:9192:0;!Draw=平手#Addon:9839:0	繪製額外的狀態資訊	
 a19013f9f1	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	96	translate	P1	Show Tracked Quests	Quests=任務#Addon:454:0	顯示追蹤中的任務	
 4215ec39a7	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	101	translate	P1	Show Accepted/Complete Daily Quests	!Complete=已完成#Addon:453:0;!Complete=完成#Addon:472:0;!Complete=圓滿達成#Addon:3930:0;!Complete=結束#Addon:6167:0;!Complete=已達成#Addon:8909:0;!Complete=達成#Addon:12441:0;Daily Quests=日常任務#Addon:102442:0	顯示已接受／已完成的日常任務	
 0de54211c5	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	106	translate	P1	Show Director info		顯示 Director 資訊	
 3ee0ff9a72	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	111	translate	P1	Show Action Manager		顯示 Action Manager	
-343bc28765	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	116	translate	P1	Show NG+ Chapter		顯示 NG+ 章節	
+343bc28765	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	116	translate	P1	Show NG+ Chapter		顯示昔日重現模式的章節	
 b30cd59461	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	126	translate	P1	AutoDuty Settings		AutoDuty 設定	
 a66e36a95d	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	131	translate	P1	Use Pre-Loop/Loop/Post-Loop settings		使用 Pre-Loop／Loop／Post-Loop 設定	
 56c88e3193	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	139	translate	P1	Typically, the loop settings for AutoDuty are disabled when running dungeons with Questionable, since they can cause issues (or even shut down your PC).	!PC=其他玩家#Addon:13145:0	使用 Questionable 跑迷宮時，通常會停用 AutoDuty 的迴圈設定，因為它們可能造成問題（甚至讓你的電腦關機）。	
 bcccd3311e	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	143	translate	P1	Quest/Interaction Skips	Quest=任務#Addon:12723:0	任務／互動略過	
-db1382b9bf	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	147	translate	P1	Don't pick up aether currents/aether current quests	Aether Currents=風脈泉#Addon:2445:0;aether current=風脈泉#EObjName:2005536:0;aether current=乙太奔流#EObjName:2011758:0	不拾取風脈泉／風脈泉任務	
-91ac25d6ba	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	154	translate	P1	If not done during the MSQ by Questionable, you have to manually pick up any missed aether currents/quests. There is no way to automatically pick up all missing aether currents.	Aether Currents=風脈泉#Addon:2445:0	若未在 Questionable 進行主線任務時完成，你必須手動拾取所有遺漏的風脈泉／任務。沒有辦法自動拾取所有遺漏的風脈泉。	
+db1382b9bf	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	147	translate	P1	Don't pick up aether currents/aether current quests	Aether Currents=風脈泉#Addon:2445:0;aether current=風脈泉#EObjName:2005536:0;aether current=乙太奔流#EObjName:2011758:0	不感應風脈泉，也不接取風脈泉任務	
+91ac25d6ba	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	154	translate	P1	If not done during the MSQ by Questionable, you have to manually pick up any missed aether currents/quests. There is no way to automatically pick up all missing aether currents.	Aether Currents=風脈泉#Addon:2445:0	若 Questionable 進行主線任務時沒有處理，你必須手動感應漏掉的風脈泉、接取漏掉的任務。無法自動感應所有漏掉的風脈泉。	
 4b698a9809	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	157	translate	P1	Don't pick up class/job/role quests	Job/Role Quests=職業任務#AchievementCategory:77:0	不接取職業任務／職能任務	
-0a6146ee0d	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	164	translate	P1	Class and job skills for A Realm Reborn, Heavensward and (for the Lv70 skills) Stormblood are locked behind quests. Not recommended if you plan on queueing for instances with duty finder/party finder.	Class=修理職業#Addon:869:0;Class=職業#Addon:1008:0;Class=種類#Addon:1882:0;Class=職業技能#Addon:8579:0;A Realm Reborn=新生艾奧傑亞#Addon:5752:0;A Realm Reborn=新生之章#Addon:8161:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0;Stormblood=紅蓮解放者#Addon:5754:0;Stormblood=紅蓮之章#Addon:8137:0;Duty Finder=任務搜尋器#Addon:2500:0;Duty Finder=正在申請參加任務#Addon:2832:0;Party Finder=隊員招募#Addon:2201:0	新生艾奧傑亞、蒼天伊修加爾德以及（Lv70 技能的）紅蓮解放者的職業與特職技能需要透過任務解鎖。如果你打算用任務搜尋器／隊員招募排副本，不建議啟用。	
+0a6146ee0d	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	164	translate	P1	Class and job skills for A Realm Reborn, Heavensward and (for the Lv70 skills) Stormblood are locked behind quests. Not recommended if you plan on queueing for instances with duty finder/party finder.	Class=修理職業#Addon:869:0;Class=職業#Addon:1008:0;Class=種類#Addon:1882:0;Class=職業技能#Addon:8579:0;A Realm Reborn=新生艾奧傑亞#Addon:5752:0;A Realm Reborn=新生之章#Addon:8161:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0;Stormblood=紅蓮解放者#Addon:5754:0;Stormblood=紅蓮之章#Addon:8137:0;Duty Finder=任務搜尋器#Addon:2500:0;Duty Finder=正在申請參加任務#Addon:2832:0;Party Finder=隊員招募#Addon:2201:0	新生艾奧傑亞與蒼天伊修加爾德的職業與特職技能，以及紅蓮解放者的 Lv70 職業與特職技能，都需要透過任務解鎖。如果你打算用任務搜尋器／隊員招募排副本，不建議啟用。	
 89b25a2319	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	167	translate	P1	Don't pick up ARR hard mode primal quests		不接取 ARR 真蠻神任務	
 bdfb0b1c09	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	174	translate	P1	Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward.	Good Intentions=艾奧傑亞的支柱#Quest:65899:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0	2.5 版任務「艾奧傑亞的支柱」與開始蒼天伊修加爾德都需要完成真 伊弗利特／迦樓羅／泰坦。	
 31f2a09a5a	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	177	translate	P1	Don't pick up Crystal Tower quests	Crystal Tower=水晶塔#PlaceName:420:0	不接取水晶塔任務	
@@ -2234,7 +2234,7 @@ bd548e9760	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	167	t
 50fff97fe7	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	192	translate	P1	Show details for incomplete seasonal events	Seasonal Events=季節活動#AchievementCategory:38:0	顯示未完成季節活動的詳細資訊	
 fa0ccab7cd	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	199	translate	P1	Hide Sponsor button		隱藏贊助按鈕	
 437864acd8	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	207	translate	P1	Questing		任務	
-2c59e29d29	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	211	translate	P1	Automatically configure TextAdvance with the recommended settings	!Recommended Settings=推薦獎勵設定#Addon:13969:0	自動以建議設定配置 TextAdvance	
+2c59e29d29	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	211	translate	P1	Automatically configure TextAdvance with the recommended settings	!Recommended Settings=推薦獎勵設定#Addon:13969:0	自動將建議設定套用至 TextAdvance	
 529057b9a2	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	219	translate	P1	Unlock certain optional dungeons and raids (instead of waiting for completion)		解鎖部分非必要的迷宮與大型任務（而不是等待完成）	
 678f638a3d	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	235	translate	P1	Questionable automatically picks up some optional quests (e.g. for aether currents, or the ARR alliance raids).	Aether Currents=風脈泉#Addon:2445:0;Alliance Raids=團隊任務#ContentRoulette:15:1	Questionable 會自動接取部分非必要任務（例如風脈泉任務，或 ARR 的團隊任務）。	
 6eb2ef19e5	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	236	translate	P1	If this setting is enabled, Questionable will continue with other quests, instead of waiting for manual completion of the duty.		啟用此設定時，Questionable 會繼續其他任務，而不是等待你手動完成該副本。	
@@ -2257,7 +2257,7 @@ dec809fdee	Questionable/Windows/ConfigComponents/NotificationConfigComponent.cs	
 b394211f13	Questionable/Windows/ConfigComponents/NotificationConfigComponent.cs	71	translate	P1	Flash taskbar icon	!Flash=閃光#Addon:722:0	閃爍工作列圖示	
 38a29e7fdf	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	22	preserve	-	vnavmesh			plugin name
 21d6bd0bf5	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	23	preserve	-	vnavmesh			plugin name
-a96b2e6701	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	24	translate	P1	vnavmesh handles the navigation within a zone, moving\nyour character to the next quest-related objective.	zone=區域#glossary	vnavmesh 負責區域內的導航，將你的\n角色移動到下一個任務相關目標。	
+a96b2e6701	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	24	translate	P1	vnavmesh handles the navigation within a zone, moving\nyour character to the next quest-related objective.	zone=區域#glossary	vnavmesh 負責區域內的導航，\n將你的角色移動到下一個任務相關目標。	
 78ead055f6	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	28	preserve	-	https://github.com/awgil/ffxiv_navmesh/			
 d8fea0f50e	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	29	preserve	-	https://puni.sh/api/repository/veyn			
 52bd869d90	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	30	preserve	-	Lifestream			plugin name
@@ -2635,7 +2635,7 @@ eef33bc656	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	219	tr
 a530903c73	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	238	translate	P2	QM: {0}			
 268a3e2aaa	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	246	translate	P1	To Target		前往目標	
 d4b91bcaa4	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	256	translate	P1	Cancel pathfinding		取消尋路	
-7ab39db082	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	266	translate	P1	Show all Quests starting with your current target.	!Show All=顯示全部#Addon:555:0;!Show All=顯示所有影子#Addon:4215:0;!Show All=完全顯示#Addon:7823:0;!Show All=全部顯示#Addon:7925:0;!Show All=顯示所有人#Addon:7965:0;!Show All=顯示所有物品#Addon:8900:0;!Show All=全顯示#Addon:13160:0;Quests=任務#Addon:454:0	顯示所有從你目前目標開始的任務。	
+7ab39db082	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	266	translate	P1	Show all Quests starting with your current target.	!Show All=顯示全部#Addon:555:0;!Show All=顯示所有影子#Addon:4215:0;!Show All=完全顯示#Addon:7823:0;!Show All=全部顯示#Addon:7925:0;!Show All=顯示所有人#Addon:7965:0;!Show All=顯示所有物品#Addon:8900:0;!Show All=全顯示#Addon:13160:0;Quests=任務#Addon:454:0	顯示所有可從目前目標接取的任務。	
 ed2f744c7d	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	276	translate	P1	Interact with your current target.		與你目前的目標互動。	
 e6a021e360	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	282	log	-	XXXXX Interaction Result: {Result}			
 3d615d1ae1	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	295	log	-	QW: -			
@@ -2673,15 +2673,15 @@ d7f8c4f1a7	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	81	tran
 b72aeea86c	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	83	translate	P1	Authors: {0}		作者：{0}	
 519165877e	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	83	preserve	-	, 			
 25268a04f7	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	86	translate	P1	Comment: {0}	!Comment=個性簽名#Addon:1221:0;!Comment=留言#Addon:2209:0;!Comment=自由留言#Addon:2231:0;!Comment=自由留言（可省略）#Addon:12885:0	備註：{0}	
-a5e4437049	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	89	translate	P1	Last checked: {0} by {1}		最後檢查：{0}，由 {1}	
+a5e4437049	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	89	translate	P1	Last checked: {0} by {1}		最後檢查：{0}（檢查者：{1}）	
 4de20af5dc	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	92	translate	P1	Society: {0}	!Society=獸人#Addon:9474:0;Allied Society=友好部族#AchievementCategory:37:0	友好部族：{0}	
 531cf1a631	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	97	preserve	-	NoQuestPath			
 4299143787	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	122	translate	P1	Requires all:		需要全部：	
 ba4347511f	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	124	translate	P1	Requires one:		需要其中之一：	
 40a5b00207	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	145	translate	P1	Unknown Quest ({0})	Quest=任務#Addon:12723:0	未知任務（{0}）	
-be6ca30d2c	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	154	translate	P1	Requires Carrier Level {0}		需要配送員等級 {0}	glossary: Carrier Level=配送員等級 (moogle delivery rank)
+be6ca30d2c	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	154	translate	P1	Requires Carrier Level {0}		需要郵務士等級 {0}	glossary: Carrier Level=配送員等級 (moogle delivery rank)
 c08969ac24	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	163	translate	P1	Blocked by (if all completed):		被以下任務阻擋（若全部完成）：	
-35d85d5efd	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	165	translate	P1	Blocked by (if at least completed):		被以下任務阻擋（若至少完成）：	
+35d85d5efd	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	165	translate	P1	Blocked by (if at least completed):		若完成下列至少一項任務，就會無法接取：	
 57117f0852	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	168	translate	P1	Blocked by (if completed):		被以下任務阻擋（若完成）：	
 ed54a9dc3c	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	187	translate	P1	Requires all:		需要全部：	
 7da9c26772	Questionable/Windows/QuestComponents/QuestTooltipComponent.cs	189	translate	P1	Requires one:		需要其中之一：	
@@ -2711,7 +2711,7 @@ cffe288d9b	Questionable/Windows/QuestComponents/QuickAccessButtonsComponent.cs	1
 dcaa1cda0c	Questionable/Windows/QuestComponents/RemainingTasksComponent.cs	26	preserve	-	G: {0}			
 6d7b783fab	Questionable/Windows/QuestSelectionWindow.cs	28	internal-id	-	###QuestionableQuestSelection			
 0ec0490618	Questionable/Windows/QuestSelectionWindow.cs	57	translate	P0	Quest Selection{0}	Quest=任務#Addon:12723:0	任務選擇{0}	
-b566568e36	Questionable/Windows/QuestSelectionWindow.cs	85	translate	P0	Quests starting with {0} [{1}]{2}	Quests=任務#Addon:454:0	從 {0} [{1}] 開始的任務{2}	
+b566568e36	Questionable/Windows/QuestSelectionWindow.cs	85	translate	P0	Quests starting with {0} [{1}]{2}	Quests=任務#Addon:454:0	可從 {0} [{1}] 接取的任務{2}	
 aca244bbc2	Questionable/Windows/QuestSelectionWindow.cs	88	preserve	-	SelectIconString			
 f8a3703f50	Questionable/Windows/QuestSelectionWindow.cs	111	translate	P0	Quests starting in {0}{1}	Quests=任務#Addon:454:0	在 {0} 開始的任務{1}	
 46da560db1	Questionable/Windows/QuestSelectionWindow.cs	138	translate	P1	Only show quests currently offered		只顯示目前可接取的任務	

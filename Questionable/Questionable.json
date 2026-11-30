@@ -2,7 +2,7 @@
   "Name": "Questionable",
   "Author": "liza, qstxiv, & various contributors",
   "Punchline": "小巧的任務輔助插件。",
-  "Description": "小巧的任務輔助插件，會在可能時自動替你完成任務。使用 navmesh 自動走到所有任務路徑點，並嘗試自動完成沿途的所有步驟（不包含迷宮、單人副本與戰鬥）。\n\n並非所有任務都受支援，最新清單請查看 Discord 或 git 原始碼庫。\n\n必要插件：vnavmesh、TextAdvance、Lifestream",
+  "Description": "小巧的任務輔助插件，會在可行的情況下自動替你完成任務。使用 navmesh 自動走到所有任務路徑點，並嘗試自動完成沿途的所有步驟（不包含迷宮、單人副本與戰鬥）。\n\n並非所有任務都受支援，最新清單請查看 Discord 或 git 原始碼庫。\n\n必要插件：vnavmesh、TextAdvance、Lifestream",
   "Tags": [
     "quests",
     "msq"

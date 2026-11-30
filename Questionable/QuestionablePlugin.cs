@@ -62,6 +62,7 @@ public sealed class QuestionablePlugin : IDalamudPlugin
         ArgumentNullException.ThrowIfNull(pluginInterface);
         ArgumentNullException.ThrowIfNull(chatGui);
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
+        Loc.Init(pluginInterface);
 
         try
         {
@@ -106,7 +107,7 @@ public sealed class QuestionablePlugin : IDalamudPlugin
         }
         catch (Exception)
         {
-            chatGui.PrintError("Unable to load plugin, check /xllog for details", "Questionable");
+            chatGui.PrintError(Loc.T("Unable to load plugin, check /xllog for details"), "Questionable");
             throw;
         }
     }
@@ -365,5 +366,6 @@ public sealed class QuestionablePlugin : IDalamudPlugin
     {
         _serviceProvider?.Dispose();
         ECommonsMain.Dispose();
+        Loc.Dispose();
     }
 }

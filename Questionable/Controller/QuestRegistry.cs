@@ -159,7 +159,7 @@ internal sealed class QuestRegistry
                 {
                     _quests.Clear();
 
-                    _chatGui.PrintError($"Unable to load quests - {e.GetType().Name}: {e.Message}", CommandHandler.MessageTag, CommandHandler.TagColor);
+                    _chatGui.PrintError(Loc.F("Unable to load quests - {0}: {1}", e.GetType().Name, e.Message), CommandHandler.MessageTag, CommandHandler.TagColor);
                     _logger.LogError(e, "Failed to load quests from project directory");
                 }
             }

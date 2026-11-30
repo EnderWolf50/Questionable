@@ -243,7 +243,7 @@ internal sealed class CreationUtilsComponent(
         ImGui.BeginDisabled(!_movementController.IsNavmeshReady || _gameFunctions.IsOccupied());
         if (!_movementController.IsPathfinding)
         {
-            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Bullseye, "To Target"))
+            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Bullseye, Loc.T("To Target")))
             {
                 _movementController.NavigateTo(EMovementType.DebugWindow, GameFunctions.GetBaseID(target),
                     target.Position,
@@ -253,7 +253,7 @@ internal sealed class CreationUtilsComponent(
         }
         else
         {
-            if (ImGui.Button("Cancel pathfinding"))
+            if (ImGui.Button(Loc.T("Cancel pathfinding")))
                 _movementController.ResetPathfinding();
         }
 
@@ -263,7 +263,7 @@ internal sealed class CreationUtilsComponent(
         ImGui.BeginDisabled(!_questData.IsIssuerOfAnyQuest(GameFunctions.GetBaseID(target)));
         bool showQuests = ImGuiComponents.IconButton(FontAwesomeIcon.MapMarkerAlt);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Show all Quests starting with your current target.");
+            ImGui.SetTooltip(Loc.T("Show all Quests starting with your current target."));
         if (showQuests)
             _questSelectionWindow.OpenForTarget(_targetManager.Target);
 
@@ -273,7 +273,7 @@ internal sealed class CreationUtilsComponent(
         ImGui.SameLine();
         bool interact = ImGuiComponents.IconButton(FontAwesomeIcon.MousePointer);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Interact with your current target.");
+            ImGui.SetTooltip(Loc.T("Interact with your current target."));
         if (interact)
         {
             _cameraFunctions.Face(target.Position);
@@ -307,7 +307,7 @@ internal sealed class CreationUtilsComponent(
         bool copy = ImGuiComponents.IconButton(FontAwesomeIcon.Copy);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(
-                "Left click: Copy target position as JSON.\nRight click: Copy target position as C# code.");
+                Loc.T("Left click: Copy target position as JSON.\nRight click: Copy target position as C# code."));
         if (copy)
         {
             if (target.ObjectKind == ObjectKind.GatheringPoint)
@@ -364,7 +364,7 @@ internal sealed class CreationUtilsComponent(
         bool copy = ImGuiComponents.IconButton(FontAwesomeIcon.Copy);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(
-                "Left click: Copy your position as JSON.\nRight click: Copy your position as C# code.");
+                Loc.T("Left click: Copy your position as JSON.\nRight click: Copy your position as C# code."));
         if (copy)
         {
             ImGui.SetClipboardText($$"""

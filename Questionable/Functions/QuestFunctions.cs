@@ -122,9 +122,9 @@ internal sealed unsafe class QuestFunctions
             // quests that use white wolf gate, finish 'broadening horizons' to unlock it
             if (!_aetheryteFunctions.IsAetheryteUnlocked(EAetheryteLocation.GridaniaBlueBadgerGate))
             {
-                _chatGui.Print("This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n" +
-                               "This should have happened as part of the quest \"Close To Home\" if starting in Gridania, or \"The Ul'dahn/Lominsan Envoy\" for the other cities.\n" +
-                               "Please unlock the aethernet shards, or complete the current quest sequence manually before continuing.");
+                _chatGui.Print(Loc.T("This quest uses the White Wolf Gate, which requires that you unlock all aethernet shards in Gridania.\n") +
+                               Loc.T("This should have happened as part of the quest \"Close To Home\" if starting in Gridania, or \"The Ul'dahn/Lominsan Envoy\" for the other cities.\n") +
+                               Loc.T("Please unlock the aethernet shards, or complete the current quest sequence manually before continuing."));
             }
             QuestId broadeningHorizons = new QuestId(802);
             return new(broadeningHorizons, QuestManager.GetQuestSequence(broadeningHorizons.Value), questState);
@@ -419,27 +419,27 @@ internal sealed unsafe class QuestFunctions
             .Select(x =>
             {
                 if (!_questRegistry.TryGetQuest(x, out Quest? quest))
-                    return new PriorityQuestInfo(x, "Unknown quest");
+                    return new PriorityQuestInfo(x, Loc.T("Unknown quest"));
 
                 var firstStep = quest.FindSequence(0)?.FindStep(0);
                 if (firstStep == null)
-                    return new PriorityQuestInfo(x, "No sequence 0 with steps");
+                    return new PriorityQuestInfo(x, Loc.T("No sequence 0 with steps"));
 
                 // all priority quests assume we're able to teleport to the beginning (and for e.g. class quests, the end)
                 // ideally without having to wait 15m for Return.
                 // TODO This should be tweaked for level 1-5 class quests so that all of them can be done without teleport unlocked; the latest we unlock teleport is level 10 for Gridania characters
                 //      That probably means that (a) level 1-5 class quests should be doable without any teleports at all, and (b) the return point after being interrupted should be in the main city
                 if (!_aetheryteFunctions.IsTeleportUnlocked())
-                    return new PriorityQuestInfo(x, "Teleport not unlocked");
+                    return new PriorityQuestInfo(x, Loc.T("Teleport not unlocked"));
 
                 if (!firstStep.IsTeleportableForPriorityQuests())
-                    return new PriorityQuestInfo(x, "Can't teleport to start");
+                    return new PriorityQuestInfo(x, Loc.T("Can't teleport to start"));
 
                 if (gil < EstimateTeleportCosts(quest))
                 {
                     return new PriorityQuestInfo(x,
-                        string.Create(CultureInfo.InvariantCulture,
-                            $"Not enough gil, estimated cost: {EstimateTeleportCosts(quest):N0}{SeIconChar.Gil.ToIconString()}"));
+                        Loc.F("Not enough gil, estimated cost: {0}{1}",
+                            EstimateTeleportCosts(quest).ToString("N0", CultureInfo.InvariantCulture), SeIconChar.Gil.ToIconString()));
                 }
 
                 EAetheryteLocation? firstLockedAetheryte = quest.AllSteps()
@@ -473,7 +473,7 @@ internal sealed unsafe class QuestFunctions
                     // if quest requires white wolf gate, and unlock quest is available, don't report locked
                     if (firstLockedAetheryte == EAetheryteLocation.GridaniaWhiteWolfGate && IsReadyToAcceptQuest(new QuestId(802)))
                         return new PriorityQuestInfo(x);
-                    return new PriorityQuestInfo(x, $"Aetheryte locked: {firstLockedAetheryte}");
+                    return new PriorityQuestInfo(x, Loc.F("Aetheryte locked: {0}", firstLockedAetheryte));
                 }
 
                 return new PriorityQuestInfo(x);

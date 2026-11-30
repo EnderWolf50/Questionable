@@ -28,7 +28,7 @@ internal sealed class ConfigWindow : LWindow, IPersistableWindowConfig
         NotificationConfigComponent notificationConfigComponent,
         DebugConfigComponent debugConfigComponent,
         Configuration configuration)
-        : base("Config - Questionable###QuestionableConfig", ImGuiWindowFlags.AlwaysAutoResize)
+        : base(Loc.T("Config - Questionable###QuestionableConfig"), ImGuiWindowFlags.AlwaysAutoResize)
     {
         _pluginInterface = pluginInterface;
         _generalConfigComponent = generalConfigComponent;

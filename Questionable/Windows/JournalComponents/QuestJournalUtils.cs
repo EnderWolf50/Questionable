@@ -36,7 +36,7 @@ internal sealed class QuestJournalUtils
 
         using (ImRaii.Disabled(quest == null))
         {
-            if (ImGui.MenuItem("Add to Priority Quests") && quest != null)
+            if (ImGui.MenuItem(Loc.T("Add to Priority Quests")) && quest != null)
             {
                 _questController.AddQuestPriority(quest.Id);
             }
@@ -44,20 +44,20 @@ internal sealed class QuestJournalUtils
 
         using (ImRaii.Disabled(!_questFunctions.IsReadyToAcceptQuest(questInfo.QuestId)))
         {
-            if (ImGui.MenuItem("Start as next quest"))
+            if (ImGui.MenuItem(Loc.T("Start as next quest")))
             {
                 _questController.SetNextQuest(quest);
                 _questController.Start(label);
             }
 
-            if (ImGui.MenuItem("Set as next quest"))
+            if (ImGui.MenuItem(Loc.T("Set as next quest")))
                 _questController.SetNextQuest(quest);
         }
 
         bool openInQuestMap = _commandManager.Commands.ContainsKey("/questinfo");
         using (ImRaii.Disabled(!(questInfo.QuestId is QuestId) || !openInQuestMap))
         {
-            if (ImGui.MenuItem("View in Quest Map"))
+            if (ImGui.MenuItem(Loc.T("View in Quest Map")))
             {
                 _commandManager.ProcessCommand($"/questinfo {questInfo.QuestId}");
             }
@@ -66,15 +66,15 @@ internal sealed class QuestJournalUtils
 
     internal static void ShowFilterContextMenu(QuestJournalComponent journalUi)
     {
-        if (ImGuiComponents.IconButtonWithText(Dalamud.Interface.FontAwesomeIcon.Filter, "Filter"))
+        if (ImGuiComponents.IconButtonWithText(Dalamud.Interface.FontAwesomeIcon.Filter, Loc.T("Filter")))
             ImGui.OpenPopup("##QuestFilters");
 
         using var popup = ImRaii.Popup("##QuestFilters");
         if (!popup)
             return;
 
-        if (ImGui.Checkbox("Show only Available Quests", ref journalUi.Filter.AvailableOnly) ||
-            ImGui.Checkbox("Hide Quests Without Path", ref journalUi.Filter.HideNoPaths))
+        if (ImGui.Checkbox(Loc.T("Show only Available Quests"), ref journalUi.Filter.AvailableOnly) ||
+            ImGui.Checkbox(Loc.T("Hide Quests Without Path"), ref journalUi.Filter.HideNoPaths))
             journalUi.UpdateFilter();
     }
 
@@ -87,7 +87,7 @@ internal sealed class QuestJournalUtils
         if (!popup)
             return;
 
-        if (ImGui.MenuItem("Add all to Priority Quests"))
+        if (ImGui.MenuItem(Loc.T("Add all to Priority Quests")))
         {
             foreach (var quest in quests)
             {
@@ -95,7 +95,7 @@ internal sealed class QuestJournalUtils
             }
         }
 
-        if (ImGui.MenuItem("Remove all from Priority Quests"))
+        if (ImGui.MenuItem(Loc.T("Remove all from Priority Quests")))
         {
             foreach (var quest in quests)
             {

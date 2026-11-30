@@ -14,11 +14,11 @@
   - `7ba45d6f4` ("Add safe automatic quest continuation"): a new feature. Skipped.
   - `8bef934d6`, `fdba230ef`, `e9aa88772`, `5c74be2cf`: Traditional Chinese interface translation of Questionable and GatheringPathRenderer. Skipped.
   - Version bumps in `Directory.Build.targets` (to 13.68.129.8) and `RepoUrl` changes: skipped.
-- Local commits on `api13`: this record and `AGENTS.md` only.
+- Local commits on `api13`: this record, `AGENTS.md`, and the Traditional Chinese interface (see Changes).
 
 ## Changes
 
-None. The branch is the upstream base unchanged.
+- Traditional Chinese (Taiwan) interface through the catalog route: `Questionable/Loc.cs` (from `scripts/zh_tw/template/Loc.cs` in the home repo), `Questionable/Localization/zh-TW.json` embedded in `Questionable/Questionable.csproj`, `Loc.Init`/`Loc.Dispose` in `Questionable/QuestionablePlugin.cs`. The catalog applies only while Dalamud's language is `tw`; any other language keeps the English text. Translated: P0 and P1 rows of `docs/zh-TW-inventory.tsv` (window titles, the config tabs including Advanced, the quest, journal, priority and selection windows, chat messages and errors, `/qst` help, notification texts, the context menu entries); P2 rows (debug readouts in the quest window, quest simulation, validator descriptions) stay English. Game terms come from the Taiwan sheets. Hardcoded: the manifest `Punchline` and `Description` in `Questionable/Questionable.json`. The quest path JSON, its schema values, command arguments, IPC names, clipboard formats and seasonal event names stay English; so do strings in the other projects of the solution (GatheringPathRenderer, QuestPathGenerator, Questionable.Model, including `LastChecked`'s "by" text) and in the `LLib` and `vendor/NotificationMasterAPI` submodules. The "not enough gil" priority-quest reason now formats its cost with `ToString("N0", CultureInfo.InvariantCulture)` inside `Loc.F` instead of `string.Create(CultureInfo.InvariantCulture, ...)`, same output.
 
 The base was checked for the usual Taiwan failure patterns, and none fails:
 
@@ -53,6 +53,7 @@ Confirmed in game: none.
 
 Pending in the Taiwan client:
 
+- With Dalamud's language set to `tw`: the main, config (every tab), journal, priority, quest selection and validation windows, `/qst help` and `/qst help-all`, chat errors and the gathering context menu entry show Traditional Chinese; after switching Dalamud to English and reloading the plugin, they show English again.
 - Load and reload Questionable, and open its main, config and journal windows.
 - Quest automation through dialogues: `SelectString`, `CutSceneSelectString`, `SelectIconString` and `SelectYesno` prompts are read from fixed `AtkValues` indices in `Questionable/Controller/GameUi/InteractionUiController.cs`.
 - Combat interruption detection, which reads the action effect structs defined in `Questionable/Controller/InterruptHandler.cs`.

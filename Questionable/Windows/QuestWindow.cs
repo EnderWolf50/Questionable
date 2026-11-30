@@ -97,7 +97,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
             ShowTooltip = () =>
             {
                 ImGui.BeginTooltip();
-                ImGui.Text("Open Configuration");
+                ImGui.Text(Loc.T("Open Configuration"));
                 ImGui.EndTooltip();
             }
         });

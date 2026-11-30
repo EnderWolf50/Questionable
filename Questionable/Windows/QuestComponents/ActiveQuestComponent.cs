@@ -85,7 +85,7 @@ internal sealed partial class ActiveQuestComponent
             var questWork = DrawQuestWork(currentQuest, isMinimized);
 
             if (_combatController.IsRunning)
-                ImGui.TextColored(ImGuiColors.DalamudOrange, "In Combat");
+                ImGui.TextColored(ImGuiColors.DalamudOrange, Loc.T("In Combat"));
             else if (_questController.CurrentTaskState is { } currentTaskState)
             {
                 using var _ = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudOrange);
@@ -136,9 +136,9 @@ internal sealed partial class ActiveQuestComponent
         }
         else
         {
-            ImGui.Text("No active quest");
+            ImGui.Text(Loc.T("No active quest"));
             if (!isMinimized)
-                ImGui.TextColored(ImGuiColors.DalamudGrey, $"{_questRegistry.Count} quests loaded");
+                ImGui.TextColored(ImGuiColors.DalamudGrey, Loc.F("{0} quests loaded", _questRegistry.Count));
 
             if (ImGuiComponents.IconButton(FontAwesomeIcon.Stop))
             {
@@ -166,7 +166,7 @@ internal sealed partial class ActiveQuestComponent
         {
             using var _ = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.ParsedGold);
             ImGui.TextUnformatted(
-                $"Gathering: {Shorten(currentQuest.Quest.Info.Name)} ({currentQuest.Quest.Id}) / {currentQuest.Sequence} / {currentQuest.Step}");
+                Loc.F("Gathering: {0} ({1}) / {2} / {3}", Shorten(currentQuest.Quest.Info.Name), currentQuest.Quest.Id, currentQuest.Sequence, currentQuest.Step));
         }
         else
         {
@@ -182,16 +182,16 @@ internal sealed partial class ActiveQuestComponent
 
                     if (ImGui.IsItemHovered())
                         ImGui.SetTooltip(
-                            "This quest is loaded from your 'pluginConfigs\\Questionable\\Quests' directory.\nThis gets loaded even if Questionable ships with a newer/different version of the quest.");
+                            Loc.T("This quest is loaded from your 'pluginConfigs\\Questionable\\Quests' directory.\nThis gets loaded even if Questionable ships with a newer/different version of the quest."));
                 }
 
                 ImGui.TextUnformatted(
-                    $"Quest: {Shorten(startedQuest.Quest.Info.Name)} ({startedQuest.Quest.Id}) / {startedQuest.Sequence} / {startedQuest.Step}");
+                    Loc.F("Quest: {0} ({1}) / {2} / {3}", Shorten(startedQuest.Quest.Info.Name), startedQuest.Quest.Id, startedQuest.Sequence, startedQuest.Step));
 
                 if (startedQuest.Quest.Root.Disabled)
                 {
                     ImGui.SameLine();
-                    ImGui.TextColored(ImGuiColors.DalamudRed, "Disabled");
+                    ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("Disabled"));
                 }
 
                 bool hasLevelCondition = _configuration.Stop.Enabled && _configuration.Stop.LevelToStopAfter;
@@ -227,7 +227,7 @@ internal sealed partial class ActiveQuestComponent
                         using var tooltip = ImRaii.Tooltip();
                         if (tooltip)
                         {
-                            ImGui.Text("Stop Conditions:");
+                            ImGui.Text(Loc.T("Stop Conditions:"));
                             ImGui.Separator();
 
                             // Level stop condition
@@ -236,17 +236,17 @@ internal sealed partial class ActiveQuestComponent
                                 unsafe
                                 {
                                     int currentLevel = PlayerState.Instance()->CurrentLevel;
-                                    ImGui.BulletText($"Stop at level {_configuration.Stop.TargetLevel}");
+                                    ImGui.BulletText(Loc.F("Stop at level {0}", _configuration.Stop.TargetLevel));
                                     if (currentLevel > 0)
                                     {
                                         ImGui.SameLine();
                                         if (currentLevel >= _configuration.Stop.TargetLevel)
                                         {
-                                            ImGui.TextColored(ImGuiColors.ParsedGreen, $"(Current: {currentLevel} - Reached!)");
+                                            ImGui.TextColored(ImGuiColors.ParsedGreen, Loc.F("(Current: {0} - Reached!)", currentLevel));
                                         }
                                         else
                                         {
-                                            ImGui.TextColored(ImGuiColors.ParsedBlue, $"(Current: {currentLevel})");
+                                            ImGui.TextColored(ImGuiColors.ParsedBlue, Loc.F("(Current: {0})", currentLevel));
                                         }
                                     }
                                 }
@@ -258,7 +258,7 @@ internal sealed partial class ActiveQuestComponent
                                 if (hasLevelCondition)
                                     ImGui.Spacing();
 
-                                ImGui.BulletText("Stop after completing any of these quests:");
+                                ImGui.BulletText(Loc.T("Stop after completing any of these quests:"));
                                 ImGui.Indent();
                                 foreach (var questId in _configuration.Stop.QuestsToStopAfter)
                                 {
@@ -293,9 +293,9 @@ internal sealed partial class ActiveQuestComponent
                         if (tooltip)
                         {
                             ImGui.Text(
-                                "Certain priority quest (e.g. class quests) may be started/completed by\nthe plugin prior to continuing, usually at a teleport step.");
+                                Loc.T("Certain priority quest (e.g. class quests) may be started/completed by\nthe plugin prior to continuing, usually at a teleport step."));
                             ImGui.Separator();
-                            ImGui.Text("Available priority quests:");
+                            ImGui.Text(Loc.T("Available priority quests:"));
                             if (availablePriorityQuests.Count > 0)
                             {
                                 foreach (var questId in availablePriorityQuests)
@@ -305,11 +305,11 @@ internal sealed partial class ActiveQuestComponent
                                 }
                             }
                             else
-                                ImGui.BulletText("(none)");
+                                ImGui.BulletText(Loc.T("(none)"));
 
                             if (unavailablePriorityQuests.Count > 0)
                             {
-                                ImGui.Text("Unavailable priority quests:");
+                                ImGui.Text(Loc.T("Unavailable priority quests:"));
                                 foreach (var (questId, reason) in unavailablePriorityQuests)
                                 {
                                     if (_questRegistry.TryGetQuest(questId, out var quest))
@@ -326,7 +326,7 @@ internal sealed partial class ActiveQuestComponent
             {
                 using var _ = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudYellow);
                 ImGui.TextUnformatted(
-                    $"Next Quest: {Shorten(nextQuest.Quest.Info.Name)} ({nextQuest.Quest.Id}) / {nextQuest.Sequence} / {nextQuest.Step}");
+                    Loc.F("Next Quest: {0} ({1}) / {2} / {3}", Shorten(nextQuest.Quest.Info.Name), nextQuest.Quest.Id, nextQuest.Sequence, nextQuest.Step));
             }
         }
     }
@@ -358,7 +358,7 @@ internal sealed partial class ActiveQuestComponent
             {
                 string progressText = MultipleWhitespaceRegex().Replace(questWork.ToString(), " ");
                 ImGui.SetClipboardText(progressText);
-                _chatGui.Print($"Copied '{progressText}' to clipboard");
+                _chatGui.Print(Loc.F("Copied '{0}' to clipboard", progressText));
             }
 
             if (ImGui.IsItemHovered())
@@ -381,9 +381,9 @@ internal sealed partial class ActiveQuestComponent
             using var disabled = ImRaii.Disabled();
 
             if (currentQuest.Quest.Id == _questController.NextQuest?.Quest.Id)
-                ImGui.TextUnformatted("(Next quest in story line not accepted)");
+                ImGui.TextUnformatted(Loc.T("(Next quest in story line not accepted)"));
             else
-                ImGui.TextUnformatted("(Not accepted)");
+                ImGui.TextUnformatted(Loc.T("(Not accepted)"));
         }
 
         return questWork;
@@ -407,7 +407,7 @@ internal sealed partial class ActiveQuestComponent
             {
                 ImGui.SameLine();
 
-                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.StepForward, "Step"))
+                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.StepForward, Loc.T("Step")))
                 {
                     _questController.StartSingleStep("UI step");
                 }
@@ -442,14 +442,14 @@ internal sealed partial class ActiveQuestComponent
             {
                 using (ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.ParsedGreen, colored))
                 {
-                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.ArrowCircleRight, "Skip"))
+                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.ArrowCircleRight, Loc.T("Skip")))
                     {
                         _movementController.Stop();
                         _questController.Skip(currentQuest.Quest.Id, currentQuest.Sequence);
                     }
 
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip("Skip the current step of the quest path.");
+                        ImGui.SetTooltip(Loc.T("Skip the current step of the quest path."));
                 }
             }
 
@@ -460,7 +460,7 @@ internal sealed partial class ActiveQuestComponent
                     _commandManager.ProcessCommand($"/questinfo {currentQuest.Quest.Id}");
 
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip($"Show information about '{currentQuest.Quest.Info.Name}' in Quest Map plugin.");
+                    ImGui.SetTooltip(Loc.F("Show information about '{0}' in Quest Map plugin.", currentQuest.Quest.Info.Name));
             }
 
             #if DEBUG

@@ -148,12 +148,12 @@ internal sealed class GatheringJournalComponent
 
     public void DrawGatheringItems()
     {
-        using var tab = ImRaii.TabItem("Gathering Points");
+        using var tab = ImRaii.TabItem(Loc.T("Gathering Points"));
         if (!tab)
             return;
 
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.InputTextWithHint(string.Empty, "Search areas, gathering points and items", ref _searchText, 256))
+        if (ImGui.InputTextWithHint(string.Empty, Loc.T("Search areas, gathering points and items"), ref _searchText, 256))
             UpdateFilter();
 
         if (_filteredExpansions.Count > 0)
@@ -162,16 +162,16 @@ internal sealed class GatheringJournalComponent
             if (!table)
                 return;
 
-            ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.NoHide);
-            ImGui.TableSetupColumn("Supported", ImGuiTableColumnFlags.WidthFixed, 100 * ImGui.GetIO().FontGlobalScale);
-            ImGui.TableSetupColumn("Collected", ImGuiTableColumnFlags.WidthFixed, 100 * ImGui.GetIO().FontGlobalScale);
+            ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.NoHide);
+            ImGui.TableSetupColumn(Loc.T("Supported"), ImGuiTableColumnFlags.WidthFixed, 100 * ImGui.GetIO().FontGlobalScale);
+            ImGui.TableSetupColumn(Loc.T("Collected"), ImGuiTableColumnFlags.WidthFixed, 100 * ImGui.GetIO().FontGlobalScale);
             ImGui.TableHeadersRow();
 
             foreach (var expansion in _filteredExpansions)
                 DrawExpansion(expansion);
         }
         else
-            ImGui.Text("No area, gathering point or item matches your search text.");
+            ImGui.Text(Loc.T("No area, gathering point or item matches your search text."));
     }
 
     private void DrawExpansion(FilteredExpansion expansion)
@@ -222,7 +222,7 @@ internal sealed class GatheringJournalComponent
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
 
-        bool open = ImGui.TreeNodeEx($"{point.Point.PlaceName} ({point.Point.ClassJob} Lv. {point.Point.Level})",
+        bool open = ImGui.TreeNodeEx(Loc.F("{0} ({1} Lv. {2})", point.Point.PlaceName, point.Point.ClassJob, point.Point.Level),
             ImGuiTreeNodeFlags.SpanFullWidth);
 
         ImGui.TableNextColumn();

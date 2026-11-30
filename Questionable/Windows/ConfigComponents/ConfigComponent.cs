@@ -16,16 +16,16 @@ internal abstract class ConfigComponent
 
     protected readonly string[] SupportedCfcOptions =
     [
-        $"{SeIconChar.Circle.ToIconChar()} Enabled (Default)",
-        $"{SeIconChar.Circle.ToIconChar()} Enabled",
-        $"{SeIconChar.Cross.ToIconChar()} Disabled"
+        Loc.F("{0} Enabled (Default)", SeIconChar.Circle.ToIconChar()),
+        Loc.F("{0} Enabled", SeIconChar.Circle.ToIconChar()),
+        Loc.F("{0} Disabled", SeIconChar.Cross.ToIconChar())
     ];
 
     protected readonly string[] UnsupportedCfcOptions =
     [
-        $"{SeIconChar.Cross.ToIconChar()} Disabled (Default)",
-        $"{SeIconChar.Circle.ToIconChar()} Enabled",
-        $"{SeIconChar.Cross.ToIconChar()} Disabled"
+        Loc.F("{0} Disabled (Default)", SeIconChar.Cross.ToIconChar()),
+        Loc.F("{0} Enabled", SeIconChar.Circle.ToIconChar()),
+        Loc.F("{0} Disabled", SeIconChar.Cross.ToIconChar())
     ];
 
     private readonly IDalamudPluginInterface _pluginInterface;
@@ -70,7 +70,7 @@ internal abstract class ConfigComponent
         using var _ = ImRaii.Tooltip();
 
         ImGui.TextColored(ImGuiColors.DalamudYellow,
-            "While testing, the following issues have been found:");
+            Loc.T("While testing, the following issues have been found:"));
         foreach (string note in notes)
             ImGui.BulletText(note);
     }

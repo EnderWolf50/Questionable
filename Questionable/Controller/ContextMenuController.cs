@@ -86,8 +86,8 @@ internal sealed class ContextMenuController : IDisposable
 
         if (_gatheringData.TryGetCustomDeliveryNpc(itemId, out uint npcId))
         {
-            AddContextMenuEntry(args, itemId, npcId, EClassJob.Miner, "Mine");
-            AddContextMenuEntry(args, itemId, npcId, EClassJob.Botanist, "Harvest");
+            AddContextMenuEntry(args, itemId, npcId, EClassJob.Miner, Loc.T("Mine"));
+            AddContextMenuEntry(args, itemId, npcId, EClassJob.Botanist, Loc.T("Harvest"));
         }
         else
             _logger.LogDebug("No custom delivery NPC found for item {ItemId}.", itemId);
@@ -139,16 +139,16 @@ internal sealed class ContextMenuController : IDisposable
         string lockedReasonn = string.Empty;
 #if !DEBUG
         if (!_questFunctions.IsClassJobUnlocked(classJob))
-            lockedReasonn = $"{classJob} not unlocked";
+            lockedReasonn = Loc.F("{0} not unlocked", classJob);
         else if (quantityToGather == 0)
-            lockedReasonn = "No allowances";
+            lockedReasonn = Loc.T("No allowances");
         else if (quantityToGather > _gameFunctions.GetFreeInventorySlots())
-            lockedReasonn = "Inventory full";
+            lockedReasonn = Loc.T("Inventory full");
         else if (_gameFunctions.IsOccupied())
-            lockedReasonn = "Can't be used while interacting";
+            lockedReasonn = Loc.T("Can't be used while interacting");
 #endif
 
-        string name = $"{verb} with Questionable";
+        string name = Loc.F("{0} with Questionable", verb);
         if (!string.IsNullOrEmpty(lockedReasonn))
             name += $" ({lockedReasonn})";
 
@@ -193,7 +193,7 @@ internal sealed class ContextMenuController : IDisposable
             _questController.StartGatheringQuest("SatisfactionSupply prepare gathering");
         }
         else
-            _chatGui.PrintError($"No associated quest ({info.QuestId}).", "Questionable");
+            _chatGui.PrintError(Loc.F("No associated quest ({0}).", info.QuestId), "Questionable");
     }
 
     public void Dispose()

@@ -23,7 +23,7 @@ internal sealed class QuestValidationWindow : LWindow
 
     public QuestValidationWindow(QuestValidator questValidator, QuestData questData,
         QuestController questController, IDalamudPluginInterface pluginInterface)
-        : base("Quest Validation###QuestionableValidator")
+        : base(Loc.T("Quest Validation###QuestionableValidator"))
     {
         _questValidator = questValidator;
         _questData = questData;
@@ -43,15 +43,15 @@ internal sealed class QuestValidationWindow : LWindow
         using var table = ImRaii.Table("QuestSelection", 5, ImGuiTableFlags.Borders | ImGuiTableFlags.ScrollY);
         if (!table)
         {
-            ImGui.Text("Not table");
+            ImGui.Text(Loc.T("Not table"));
             return;
         }
 
-        ImGui.TableSetupColumn("Quest", ImGuiTableColumnFlags.WidthFixed, 50);
+        ImGui.TableSetupColumn(Loc.T("Quest"), ImGuiTableColumnFlags.WidthFixed, 50);
         ImGui.TableSetupColumn("", ImGuiTableColumnFlags.WidthFixed, 200);
-        ImGui.TableSetupColumn("Seq", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Step", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Issue", ImGuiTableColumnFlags.None, 200);
+        ImGui.TableSetupColumn(Loc.T("Seq"), ImGuiTableColumnFlags.WidthFixed, 30);
+        ImGui.TableSetupColumn(Loc.T("Step"), ImGuiTableColumnFlags.WidthFixed, 30);
+        ImGui.TableSetupColumn(Loc.T("Issue"), ImGuiTableColumnFlags.None, 200);
         ImGui.TableHeadersRow();
 
         foreach (ValidationIssue validationIssue in _questValidator.Issues)
@@ -67,7 +67,7 @@ internal sealed class QuestValidationWindow : LWindow
                     IQuestInfo quest = _questData.GetQuestInfo(validationIssue.ElementId);
                     bool copy = ImGuiComponents.IconButton(FontAwesomeIcon.Copy);
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip("Copy as file name");
+                        ImGui.SetTooltip(Loc.T("Copy as file name"));
                     if (copy)
                     {
                         string fileName = $"{quest.QuestId}_{quest.SimplifiedName}.json";
@@ -76,7 +76,7 @@ internal sealed class QuestValidationWindow : LWindow
                     ImGui.SameLine();
                     bool sim = ImGuiComponents.IconButton(FontAwesomeIcon.Play, new System.Numerics.Vector2(16));
                     if (ImGui.IsItemHovered())
-                        ImGui.SetTooltip("Simulate quest");
+                        ImGui.SetTooltip(Loc.T("Simulate quest"));
                     if (sim)
                     {
                         _questController.SimulateQuest(quest, validationIssue.Sequence ?? 0, 0);

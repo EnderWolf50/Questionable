@@ -285,7 +285,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
                 if (currentLevel >= _configuration.Stop.TargetLevel && IsRunning)
                 {
                     _logger.LogInformation("Reached level stop condition (level: {CurrentLevel}, target: {TargetLevel})", currentLevel, _configuration.Stop.TargetLevel);
-                    _chatGui.Print($"Reached or exceeded target level {_configuration.Stop.TargetLevel}.", CommandHandler.MessageTag, CommandHandler.TagColor);
+                    _chatGui.Print(Loc.F("Reached or exceeded target level {0}.", _configuration.Stop.TargetLevel), CommandHandler.MessageTag, CommandHandler.TagColor);
                     Stop($"Level stop condition reached [{currentLevel}]");
                     return;
                 }
@@ -374,7 +374,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
                 _logger.LogInformation("Automatically refreshing quest step as no progress detected for {TimeSinceProgress:F1} seconds (quest: {QuestId}, sequence: {Sequence}, step: {Step})",
                     timeSinceProgress.TotalSeconds, currentQuestId, currentSequence, currentStep);
 
-                _chatGui.Print($"Automatically refreshing quest step as no progress detected for {timeSinceProgress.TotalSeconds:F0} seconds.",
+                _chatGui.Print(Loc.F("Automatically refreshing quest step as no progress detected for {0:F0} seconds.", timeSinceProgress.TotalSeconds),
                     CommandHandler.MessageTag, CommandHandler.TagColor);
 
                 ClearTasksInternal();
@@ -509,7 +509,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
                     {
                         var questId = _startedQuest.Quest.Id;
                         _logger.LogInformation("Reached stopping point (quest: {QuestId})", questId);
-                        _chatGui.Print($"Completed quest '{_startedQuest.Quest.Info.Name}', which is configured as a stopping point.", CommandHandler.MessageTag, CommandHandler.TagColor);
+                        _chatGui.Print(Loc.F("Completed quest '{0}', which is configured as a stopping point.", _startedQuest.Quest.Info.Name), CommandHandler.MessageTag, CommandHandler.TagColor);
                         _startedQuest = null;
                         Stop($"Stopping point [{questId}] reached");
                     }
@@ -935,7 +935,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         catch (Exception e)
         {
             _logger.LogError(e, "Failed to create tasks");
-            _chatGui.PrintError("Failed to start next task sequence, please check /xllog for details.", CommandHandler.MessageTag, CommandHandler.TagColor);
+            _chatGui.PrintError(Loc.T("Failed to start next task sequence, please check /xllog for details."), CommandHandler.MessageTag, CommandHandler.TagColor);
             Stop("Tasks failed to create");
         }
     }
@@ -1167,7 +1167,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         catch (Exception e)
         {
             _logger.LogError(e, "Failed to insert quest in priority list");
-            _chatGui.PrintError("Failed to insert quest in priority list, please check /xllog for details.", CommandHandler.MessageTag, CommandHandler.TagColor);
+            _chatGui.PrintError(Loc.T("Failed to insert quest in priority list, please check /xllog for details."), CommandHandler.MessageTag, CommandHandler.TagColor);
             return false;
         }
     }
@@ -1238,7 +1238,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         }
         else
         {
-            _chatGui.PrintError($"No associated quest ({info.QuestId}).", "Questionable");
+            _chatGui.PrintError(Loc.F("No associated quest ({0}).", info.QuestId), "Questionable");
             return false;
         }
     }

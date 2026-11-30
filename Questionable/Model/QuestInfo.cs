@@ -19,19 +19,19 @@ internal sealed class QuestInfo : IQuestInfo
 
         string suffix = QuestId.Value switch
         {
-            85 => " (Lancer)",
-            108 => " (Marauder)",
-            109 => " (Arcanist)",
-            123 => " (Archer)",
-            124 => " (Conjurer)",
-            568 => " (Gladiator)",
-            569 => " (Pugilist)",
-            570 => " (Thaumaturge)",
-            673 => " (Ul'dah)",
-            674 => " (Limsa/Gridania)",
-            1432 => " (Gridania)",
-            1433 => " (Limsa)",
-            1434 => " (Ul'dah)",
+            85 => Loc.T(" (Lancer)"),
+            108 => Loc.T(" (Marauder)"),
+            109 => Loc.T(" (Arcanist)"),
+            123 => Loc.T(" (Archer)"),
+            124 => Loc.T(" (Conjurer)"),
+            568 => Loc.T(" (Gladiator)"),
+            569 => Loc.T(" (Pugilist)"),
+            570 => Loc.T(" (Thaumaturge)"),
+            673 => Loc.T(" (Ul'dah)"),
+            674 => Loc.T(" (Limsa/Gridania)"),
+            1432 => Loc.T(" (Gridania)"),
+            1433 => Loc.T(" (Limsa)"),
+            1434 => Loc.T(" (Ul'dah)"),
             _ => "",
         };
 

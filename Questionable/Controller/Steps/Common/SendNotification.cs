@@ -50,10 +50,10 @@ internal static class SendNotification
 
             string text = Task.InteractionType switch
             {
-                EInteractionType.Duty => "Duty",
-                EInteractionType.SinglePlayerDuty => "Single player duty",
+                EInteractionType.Duty => Loc.T("Duty"),
+                EInteractionType.SinglePlayerDuty => Loc.T("Single player duty"),
                 EInteractionType.Instruction or EInteractionType.WaitForManualProgress or EInteractionType.Snipe =>
-                    "Manual interaction required",
+                    Loc.T("Manual interaction required"),
                 _ => $"{Task.InteractionType}",
             };
 

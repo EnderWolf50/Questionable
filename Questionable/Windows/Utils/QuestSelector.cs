@@ -22,7 +22,7 @@ internal sealed class QuestSelector(QuestRegistry questRegistry)
             throw new InvalidOperationException("QuestSelected action must be set before drawing the quest selector.");
 
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.BeginCombo("##QuestSelection", "Add Quest...", ImGuiComboFlags.HeightLarge))
+        if (ImGui.BeginCombo("##QuestSelection", Loc.T("Add Quest..."), ImGuiComboFlags.HeightLarge))
         {
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
             bool addFirst = ImGui.InputTextWithHint("", "Filter...", ref _searchString, 256,

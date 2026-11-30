@@ -33,6 +33,7 @@
         <EmbeddedResource Include="Controller\CombatModules\BossModPreset_QuestBattle.json">
             <LogicalName>Questionable.Controller.CombatModules.BossModPreset.QuestBattle</LogicalName>
         </EmbeddedResource>
+        <EmbeddedResource Include="Localization\zh-TW.json" />
     </ItemGroup>
 
     <ItemGroup>

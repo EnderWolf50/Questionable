@@ -30,15 +30,15 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
 
     private static readonly List<(EClassJob ClassJob, string Name)> RoleQuestCategories =
     [
-        (EClassJob.Paladin, "Tank Role Quests"),
-        (EClassJob.WhiteMage, "Healer Role Quests"),
-        (EClassJob.Lancer, "Melee Role Quests"),
-        (EClassJob.Bard, "Physical Ranged Role Quests"),
-        (EClassJob.BlackMage, "Magical Ranged Role Quests"),
+        (EClassJob.Paladin, Loc.T("Tank Role Quests")),
+        (EClassJob.WhiteMage, Loc.T("Healer Role Quests")),
+        (EClassJob.Lancer, Loc.T("Melee Role Quests")),
+        (EClassJob.Bard, Loc.T("Physical Ranged Role Quests")),
+        (EClassJob.BlackMage, Loc.T("Magical Ranged Role Quests")),
     ];
 
 #if false
-    private readonly string[] _retryDifficulties = ["Normal", "Easy", "Very Easy"];
+    private readonly string[] _retryDifficulties = [Loc.T("Normal"), Loc.T("Easy"), Loc.T("Very Easy")];
 #endif
 
     private readonly TerritoryData _territoryData;
@@ -129,9 +129,9 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
                 name += $" ({cfcData.Name})";
 
             if (questsWithMultipleBattles.Contains(questId))
-                name += $" (Part {options.Index + 1})";
+                name += Loc.F(" (Part {0})", options.Index + 1);
             else if (cfcData.ContentFinderConditionId is 674 or 691)
-                name += " (Melee/Phys. Ranged)";
+                name += Loc.T(" (Melee/Phys. Ranged)");
 
             var dutyInfo = new SinglePlayerDutyInfo(name, questInfo, cfcData, options, enabled);
 
@@ -250,12 +250,12 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
 
     public override void DrawTab()
     {
-        using var tab = ImRaii.TabItem("Quest Battles###QuestBattles");
+        using var tab = ImRaii.TabItem(Loc.T("Quest Battles###QuestBattles"));
         if (!tab)
             return;
 
         bool runSoloInstancesWithBossMod = Configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod;
-        if (ImGui.Checkbox("Run quest battles with BossMod", ref runSoloInstancesWithBossMod))
+        if (ImGui.Checkbox(Loc.T("Run quest battles with BossMod"), ref runSoloInstancesWithBossMod))
         {
             Configuration.SinglePlayerDuties.RunSoloInstancesWithBossMod = runSoloInstancesWithBossMod;
             Save();
@@ -265,11 +265,11 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         {
             using (_ = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudRed))
             {
-                ImGui.TextUnformatted("Work in Progress:");
-                ImGui.BulletText("Will always use BossMod for combat (ignoring the configured combat module).");
-                ImGui.BulletText("Only a small subset of quest battles have been tested - most of which are in the MSQ.");
-                ImGui.BulletText("When retrying a failed battle, it will always start at 'Normal' difficulty.");
-                ImGui.BulletText("Please don't enable this option when using a BossMod fork (such as Reborn);\nwith the missing combat module configuration, it is unlikely to be compatible.");
+                ImGui.TextUnformatted(Loc.T("Work in Progress:"));
+                ImGui.BulletText(Loc.T("Will always use BossMod for combat (ignoring the configured combat module)."));
+                ImGui.BulletText(Loc.T("Only a small subset of quest battles have been tested - most of which are in the MSQ."));
+                ImGui.BulletText(Loc.T("When retrying a failed battle, it will always start at 'Normal' difficulty."));
+                ImGui.BulletText(Loc.T("Please don't enable this option when using a BossMod fork (such as Reborn);\nwith the missing combat module configuration, it is unlikely to be compatible."));
             }
 
 #if false
@@ -277,7 +277,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
             {
                 ImGui.Spacing();
                 int retryDifficulty = Configuration.SinglePlayerDuties.RetryDifficulty;
-                if (ImGui.Combo("Difficulty when retrying a quest battle", ref retryDifficulty, _retryDifficulties,
+                if (ImGui.Combo(Loc.T("Difficulty when retrying a quest battle"), ref retryDifficulty, _retryDifficulties,
                         _retryDifficulties.Length))
                 {
                     Configuration.SinglePlayerDuties.RetryDifficulty = (byte)retryDifficulty;
@@ -292,11 +292,11 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         using (ImRaii.Disabled(!runSoloInstancesWithBossMod))
         {
             ImGui.Text(
-                "Questionable includes a default list of quest battles that work if BossMod is installed.");
-            ImGui.Text("The included list of quest battles can change with each update.");
+                Loc.T("Questionable includes a default list of quest battles that work if BossMod is installed."));
+            ImGui.Text(Loc.T("The included list of quest battles can change with each update."));
 
             ImGui.Separator();
-            ImGui.Text("You can override the settings for each individual quest battle:");
+            ImGui.Text(Loc.T("You can override the settings for each individual quest battle:"));
 
 
             using var tabBar = ImRaii.TabBar("QuestionableConfigTabs");
@@ -319,7 +319,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
     private void DrawMainScenarioConfigTable()
     {
         var (totalEnabled, totalCount) = GetMainScenarioQuestCounts();
-        using var tab = ImRaii.TabItem($"Main Scenario Quests ({totalEnabled}/{totalCount})###MSQ");
+        using var tab = ImRaii.TabItem(Loc.F("Main Scenario Quests ({0}/{1})###MSQ", totalEnabled, totalCount));
         if (!tab)
             return;
 
@@ -328,7 +328,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
             return;
 
         var (limsaEnabled, limsaTotal) = GetQuestBattleCounts(_startingCityBattles[EAetheryteLocation.Limsa]);
-        string limsaHeaderText = $"Limsa Lominsa ({FormatLevel(5)} - {FormatLevel(14)}) ({limsaEnabled}/{limsaTotal})";
+        string limsaHeaderText = Loc.F("Limsa Lominsa ({0} - {1}) ({2}/{3})", FormatLevel(5), FormatLevel(14), limsaEnabled, limsaTotal);
         string limsaKey = "Limsa";
         bool isLimsaHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(limsaKey, false);
         ImGui.SetNextItemOpen(isLimsaHeaderOpen, ImGuiCond.Always);
@@ -351,7 +351,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         }
 
         var (gridaniaEnabled, gridaniaTotal) = GetQuestBattleCounts(_startingCityBattles[EAetheryteLocation.Gridania]);
-        string gridaniaHeaderText = $"Gridania ({FormatLevel(5)} - {FormatLevel(14)}) ({gridaniaEnabled}/{gridaniaTotal})";
+        string gridaniaHeaderText = Loc.F("Gridania ({0} - {1}) ({2}/{3})", FormatLevel(5), FormatLevel(14), gridaniaEnabled, gridaniaTotal);
         string gridaniaKey = "Gridania";
         bool isGridaniaHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(gridaniaKey, false);
         ImGui.SetNextItemOpen(isGridaniaHeaderOpen, ImGuiCond.Always);
@@ -374,7 +374,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         }
 
         var (uldahEnabled, uldahTotal) = GetQuestBattleCounts(_startingCityBattles[EAetheryteLocation.Uldah]);
-        string uldahHeaderText = $"Ul'dah ({FormatLevel(4)} - {FormatLevel(14)}) ({uldahEnabled}/{uldahTotal})";
+        string uldahHeaderText = Loc.F("Ul'dah ({0} - {1}) ({2}/{3})", FormatLevel(4), FormatLevel(14), uldahEnabled, uldahTotal);
         string uldahKey = "Uldah";
         bool isUldahHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(uldahKey, false);
         ImGui.SetNextItemOpen(isUldahHeaderOpen, ImGuiCond.Always);
@@ -429,7 +429,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
     private void DrawJobQuestConfigTable()
     {
         var (totalEnabled, totalCount) = GetJobQuestCounts();
-        using var tab = ImRaii.TabItem($"Class/Job Quests ({totalEnabled}/{totalCount})###JobQuests");
+        using var tab = ImRaii.TabItem(Loc.F("Class/Job Quests ({0}/{1})###JobQuests", totalEnabled, totalCount));
         if (!tab)
             return;
 
@@ -486,7 +486,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
     private void DrawRoleQuestConfigTable()
     {
         var (totalEnabled, totalCount) = GetRoleQuestCounts();
-        using var tab = ImRaii.TabItem($"Role Quests ({totalEnabled}/{totalCount})###RoleQuests");
+        using var tab = ImRaii.TabItem(Loc.F("Role Quests ({0}/{1})###RoleQuests", totalEnabled, totalCount));
         if (!tab)
             return;
 
@@ -524,7 +524,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         }
 
         var (otherEnabled, otherTotal) = GetQuestBattleCounts(_otherRoleQuestBattles);
-        string otherRoleHeaderText = $"General Role Quests ({otherEnabled}/{otherTotal})";
+        string otherRoleHeaderText = Loc.F("General Role Quests ({0}/{1})", otherEnabled, otherTotal);
         string otherRoleKey = "Role_General";
         bool isOtherRoleHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(otherRoleKey, false);
         ImGui.SetNextItemOpen(isOtherRoleHeaderOpen, ImGuiCond.Always);
@@ -550,7 +550,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
     private void DrawOtherQuestConfigTable()
     {
         var (totalEnabled, totalCount) = GetOtherQuestCounts();
-        using var tab = ImRaii.TabItem($"Other Quests ({totalEnabled}/{totalCount})###MiscQuests");
+        using var tab = ImRaii.TabItem(Loc.F("Other Quests ({0}/{1})###MiscQuests", totalEnabled, totalCount));
         if (!tab)
             return;
 
@@ -590,8 +590,8 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         using var table = ImRaii.Table(label, 2, ImGuiTableFlags.SizingFixedFit);
         if (table)
         {
-            ImGui.TableSetupColumn("Quest", ImGuiTableColumnFlags.WidthStretch);
-            ImGui.TableSetupColumn("Options", ImGuiTableColumnFlags.WidthFixed, 200f);
+            ImGui.TableSetupColumn(Loc.T("Quest"), ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(Loc.T("Options"), ImGuiTableColumnFlags.WidthFixed, 200f);
 
             foreach (var dutyInfo in dutyInfos)
             {
@@ -618,14 +618,14 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
                         {
                             ImGui.TextUnformatted(dutyInfo.Name);
                             ImGui.Separator();
-                            ImGui.BulletText($"TerritoryId: {dutyInfo.TerritoryId}");
-                            ImGui.BulletText($"ContentFinderConditionId: {dutyInfo.ContentFinderConditionId}");
+                            ImGui.BulletText(Loc.F("TerritoryId: {0}", dutyInfo.TerritoryId));
+                            ImGui.BulletText(Loc.F("ContentFinderConditionId: {0}", dutyInfo.ContentFinderConditionId));
                         }
                     }
 
                     if (!dutyInfo.Enabled)
                     {
-                        ImGuiComponents.HelpMarker("Questionable doesn't include support for this quest.",
+                        ImGuiComponents.HelpMarker(Loc.T("Questionable doesn't include support for this quest."),
                             FontAwesomeIcon.Times, ImGuiColors.DalamudRed);
                     }
                     else if (dutyInfo.Notes.Count > 0)
@@ -660,7 +660,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
 
     private void DrawEnableAllButton()
     {
-        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.CheckCircle, "Enable All"))
+        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.CheckCircle, Loc.T("Enable All")))
         {
             Configuration.SinglePlayerDuties.BlacklistedSinglePlayerDutyCfcIds.Clear();
             Configuration.SinglePlayerDuties.WhitelistedSinglePlayerDutyCfcIds.Clear();
@@ -676,7 +676,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         }
 
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Enable all of the quest battles, use at your own risk.");
+            ImGui.SetTooltip(Loc.T("Enable all of the quest battles, use at your own risk."));
     }
 
     private void DrawClipboardButtons()
@@ -684,7 +684,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         using (ImRaii.Disabled(Configuration.SinglePlayerDuties.WhitelistedSinglePlayerDutyCfcIds.Count +
                    Configuration.SinglePlayerDuties.BlacklistedSinglePlayerDutyCfcIds.Count == 0))
         {
-            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Copy, "Export to clipboard"))
+            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Copy, Loc.T("Export to clipboard")))
             {
                 var whitelisted =
                     Configuration.SinglePlayerDuties.WhitelistedSinglePlayerDutyCfcIds.Select(x => $"{DutyWhitelistPrefix}{x}");
@@ -702,7 +702,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         using (ImRaii.Disabled(string.IsNullOrEmpty(clipboardText) ||
                                !clipboardText.StartsWith(SinglePlayerDutyClipboardPrefix, StringComparison.InvariantCulture)))
         {
-            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Paste, "Import from Clipboard"))
+            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Paste, Loc.T("Import from Clipboard")))
             {
                 clipboardText = clipboardText.Substring(SinglePlayerDutyClipboardPrefix.Length);
                 string text = Encoding.UTF8.GetString(Convert.FromBase64String(clipboardText));
@@ -731,7 +731,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
     {
         using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
         {
-            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Undo, "Reset to default"))
+            if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Undo, Loc.T("Reset to default")))
             {
                 Configuration.SinglePlayerDuties.WhitelistedSinglePlayerDutyCfcIds.Clear();
                 Configuration.SinglePlayerDuties.BlacklistedSinglePlayerDutyCfcIds.Clear();
@@ -740,7 +740,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip("Hold CTRL to enable this button.");
+            ImGui.SetTooltip(Loc.T("Hold CTRL to enable this button."));
     }
 
     private IEnumerable<SinglePlayerDutyInfo> GetAllEnabledSinglePlayerDuties()

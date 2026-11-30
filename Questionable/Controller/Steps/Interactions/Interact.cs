@@ -277,8 +277,8 @@ internal static class Interact
                             }
                         }
                         if (!changed)
-                            chatGui.PrintError($"Quest {Task.Quest.Info.Name} requires a job like {acceptableJobs[0]}, " +
-                                                "but you do not have a valid job configured in QST Settings.");
+                            chatGui.PrintError(Loc.F("Quest {0} requires a job like {1}, ", Task.Quest.Info.Name, acceptableJobs[0]) +
+                                                Loc.T("but you do not have a valid job configured in QST Settings."));
                     }
                     _continueAt = DateTime.Now.AddSeconds(0.2);
                     return ETaskResult.StillRunning;

@@ -1,8 +1,8 @@
 ﻿{
   "Name": "Questionable",
   "Author": "liza, qstxiv, & various contributors",
-  "Punchline": "A tiny quest helper plugin.",
-  "Description": "A tiny little quest helper plugin, which does quests for you automatically where possible. Uses navmesh to automatically walk to all quest waypoints, and tries to automatically complete all steps along the way (excluding dungeons, single player duties and combat).\n\nNot all quests are supported, check the discord or git repository for an up-to-date list.\n\nRequired Plugins: vnavmesh, TextAdvance, Lifestream",
+  "Punchline": "小巧的任務輔助插件。",
+  "Description": "小巧的任務輔助插件，會在可能時自動替你完成任務。使用 navmesh 自動走到所有任務路徑點，並嘗試自動完成沿途的所有步驟（不包含迷宮、單人副本與戰鬥）。\n\n並非所有任務都受支援，最新清單請查看 Discord 或 git 原始碼庫。\n\n必要插件：vnavmesh、TextAdvance、Lifestream",
   "Tags": [
     "quests",
     "msq"

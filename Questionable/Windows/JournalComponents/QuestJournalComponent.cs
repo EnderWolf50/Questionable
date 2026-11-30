@@ -53,19 +53,19 @@ internal sealed class QuestJournalComponent
 
     public void DrawQuests()
     {
-        using var tab = ImRaii.TabItem("Quests");
+        using var tab = ImRaii.TabItem(Loc.T("Quests"));
         if (!tab)
             return;
 
-        if (ImGui.CollapsingHeader("Explanation"))
+        if (ImGui.CollapsingHeader(Loc.T("Explanation")))
         {
-            ImGui.Text("The list below contains all quests that appear in your journal.");
-            ImGui.BulletText("'Supported' lists quests that Questionable can do for you");
-            ImGui.BulletText("'Completed' lists quests your current character has completed.");
+            ImGui.Text(Loc.T("The list below contains all quests that appear in your journal."));
+            ImGui.BulletText(Loc.T("'Supported' lists quests that Questionable can do for you"));
+            ImGui.BulletText(Loc.T("'Completed' lists quests your current character has completed."));
             ImGui.BulletText(
-                "Not all quests can be completed even if they're listed as available, e.g. starting city quest chains.");
-            ImGui.BulletText("The text in the Supported column indicates the last time a quest path was reported to work perfectly.");
-            ImGui.TextColoredWrapped(ImGuiColors.DalamudYellow, "Quests can be added to Priority Quests, either individually or by group, with the right click menu.");
+                Loc.T("Not all quests can be completed even if they're listed as available, e.g. starting city quest chains."));
+            ImGui.BulletText(Loc.T("The text in the Supported column indicates the last time a quest path was reported to work perfectly."));
+            ImGui.TextColoredWrapped(ImGuiColors.DalamudYellow, Loc.T("Quests can be added to Priority Quests, either individually or by group, with the right click menu."));
 
             ImGui.Spacing();
             ImGui.Separator();
@@ -76,7 +76,7 @@ internal sealed class QuestJournalComponent
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-        if (ImGui.InputTextWithHint(string.Empty, "Search quests and categories", ref Filter.SearchText, 256))
+        if (ImGui.InputTextWithHint(string.Empty, Loc.T("Search quests and categories"), ref Filter.SearchText, 256))
             UpdateFilter();
 
         if (_filteredSections.Count > 0)
@@ -85,16 +85,16 @@ internal sealed class QuestJournalComponent
             if (!table)
                 return;
 
-            ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.NoHide);
-            ImGui.TableSetupColumn("Supported", ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
-            ImGui.TableSetupColumn("Completed", ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
+            ImGui.TableSetupColumn(Loc.T("Name"), ImGuiTableColumnFlags.NoHide);
+            ImGui.TableSetupColumn(Loc.T("Supported"), ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
+            ImGui.TableSetupColumn(Loc.T("Completed"), ImGuiTableColumnFlags.WidthFixed, 120 * ImGui.GetIO().FontGlobalScale);
             ImGui.TableHeadersRow();
 
             foreach (var section in _filteredSections)
                 DrawSection(section);
         }
         else
-            ImGui.Text("No quest or category matches your search.");
+            ImGui.Text(Loc.T("No quest or category matches your search."));
     }
 
     private void DrawSection(FilteredSection filter)
@@ -192,7 +192,7 @@ internal sealed class QuestJournalComponent
         {
             if (quest.Root.LastChecked.Date != null)
             {
-                lastCheckedLong = $"\nLast checked: {quest.Root.LastChecked}";
+                lastCheckedLong = Loc.F("\nLast checked: {0}", quest.Root.LastChecked);
                 var since = (int)quest.Root.LastChecked.Since(DateTime.Now)!.Value.TotalDays;
                 if (since < 7)
                     lastChecked = $"{since}d";
@@ -233,12 +233,12 @@ internal sealed class QuestJournalComponent
         if (_questFunctions.IsQuestRemoved(questInfo.QuestId))
         {
             if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.DalamudGrey, FontAwesomeIcon.Minus))
-                ImGui.SetTooltip("This quest is not available.");
+                ImGui.SetTooltip(Loc.T("This quest is not available."));
         }
         else if (fate)
         {
             if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.DalamudOrange, FontAwesomeIcon.ExclamationTriangle))
-                ImGui.SetTooltip($"This quest requires completing a FATE.{lastCheckedLong}");
+                ImGui.SetTooltip(Loc.F("This quest requires completing a FATE.{0}", lastCheckedLong));
         }
         else if (quest is { Root.Disabled: false })
         {
@@ -246,23 +246,23 @@ internal sealed class QuestJournalComponent
             if (issues.Any(x => x.Severity == EIssueSeverity.Error))
             {
                 if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.DalamudRed, FontAwesomeIcon.ExclamationTriangle))
-                    ImGui.SetTooltip("This quest could not be loaded.");
+                    ImGui.SetTooltip(Loc.T("This quest could not be loaded."));
             }
             else if (issues.Count > 0)
             {
                 if (_uiUtils.ChecklistItem(lastChecked, ImGuiColors.ParsedBlue, FontAwesomeIcon.InfoCircle))
-                    ImGui.SetTooltip("This quest had validation issues.");
+                    ImGui.SetTooltip(Loc.T("This quest had validation issues."));
             }
             else
                 if (_uiUtils.ChecklistItem(lastChecked, true))
-                    ImGui.SetTooltip($"This quest is supported.{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nComment: {reason}" : ""));
+                    ImGui.SetTooltip(Loc.F("This quest is supported.{0}", lastCheckedLong) + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? Loc.F("\nComment: {0}", reason) : ""));
         }
         else
         {
             if (quest == null)
-                reason = "No quest path.";
+                reason = Loc.T("No quest path.");
             if (_uiUtils.ChecklistItem(lastChecked, false))
-                ImGui.SetTooltip($"This quest is not yet supported.{lastCheckedLong}" + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? $"\nReason: {reason}" : ""));
+                ImGui.SetTooltip(Loc.F("This quest is not yet supported.{0}", lastCheckedLong) + (!reason.Equals(defaultReason, StringComparison.Ordinal) ? Loc.F("\nReason: {0}", reason) : ""));
         }
 
         ImGui.TableNextColumn();

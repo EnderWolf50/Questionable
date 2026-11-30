@@ -53,7 +53,7 @@ internal sealed class PartyWatchDog : IDisposable
             case ETerritoryIntendedUse.LargeScaleRaid:
             case ETerritoryIntendedUse.LargeScaleSavageRaid:
             case ETerritoryIntendedUse.Blunderville:
-                StopIfRunning($"Unsupported Area entered ({newTerritoryId})");
+                StopIfRunning(Loc.F("Unsupported Area entered ({0})", newTerritoryId));
                 break;
 
             case ETerritoryIntendedUse.Dungeon:
@@ -85,7 +85,7 @@ internal sealed class PartyWatchDog : IDisposable
             _logger.LogDebug("Territory {TerritoryId} with {MemberCount} members, alliance: {IsInAlliance}",
                 _uncheckedTeritoryId, memberCount, isInAlliance);
             if (memberCount > 1 || isInAlliance)
-                StopIfRunning("Other party members present");
+                StopIfRunning(Loc.T("Other party members present"));
 
             _uncheckedTeritoryId = null;
         }
@@ -96,7 +96,7 @@ internal sealed class PartyWatchDog : IDisposable
         if (_questController.IsRunning || _questController.AutomationType != QuestController.EAutomationType.Manual)
         {
             _chatGui.PrintError(
-                $"Stopping Questionable: {reason}. If you believe this to be correct, please restart Questionable manually.",
+                Loc.F("Stopping Questionable: {0}. If you believe this to be correct, please restart Questionable manually.", reason),
                 CommandHandler.MessageTag, CommandHandler.TagColor);
             _questController.Stop(reason);
         }

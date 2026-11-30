@@ -21,25 +21,25 @@ internal sealed class PluginConfigComponent : ConfigComponent
     [
         new("vnavmesh",
             "vnavmesh",
-            """
+            Loc.T("""
             vnavmesh handles the navigation within a zone, moving
             your character to the next quest-related objective.
-            """,
+            """),
             new Uri("https://github.com/awgil/ffxiv_navmesh/"),
             new Uri("https://puni.sh/api/repository/veyn")),
         new("Lifestream",
             "Lifestream",
-            """
+            Loc.T("""
             Used to travel to aethernet shards in cities.
-            """,
+            """),
             new Uri("https://github.com/NightmareXIV/Lifestream"),
             new Uri("https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json")),
         new("TextAdvance",
             "TextAdvance",
-            """
+            Loc.T("""
             Automatically accepts and turns in quests, skips cutscenes
             and dialogue.
-            """,
+            """),
             new Uri("https://github.com/NightmareXIV/TextAdvance"),
             new Uri("https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json")),
     ];
@@ -101,46 +101,46 @@ internal sealed class PluginConfigComponent : ConfigComponent
         [
             new PluginInfo("CBT (formerly known as Automaton)",
                 "Automaton",
-                """
+                Loc.T("""
                 Automaton is a collection of automation-related tweaks.
-                """,
+                """),
                 new Uri("https://github.com/Jaksuhn/Automaton"),
                 new Uri("https://puni.sh/api/repository/croizat"),
                 "/cbt",
                 [
-                    new PluginDetailInfo("'Sniper no sniping' enabled",
-                        "Automatically completes sniping tasks introduced in Stormblood",
+                    new PluginDetailInfo(Loc.T("'Sniper no sniping' enabled"),
+                        Loc.T("Automatically completes sniping tasks introduced in Stormblood"),
                         () => automatonIpc.IsAutoSnipeEnabled)
                 ]),
             new PluginInfo("Pandora's Box",
                 "PandorasBox",
-                """
+                Loc.T("""
                 Pandora's Box is a collection of tweaks.
-                """,
+                """),
                 new Uri("https://github.com/PunishXIV/PandorasBox"),
                 new Uri("https://puni.sh/api/plugins"),
                 "/pandora",
                 [
-                    new PluginDetailInfo("'Auto Active Time Maneuver' enabled",
-                        """
+                    new PluginDetailInfo(Loc.T("'Auto Active Time Maneuver' enabled"),
+                        Loc.T("""
                         Automatically completes active time maneuvers in
                         single player instances, trials and raids"
-                        """,
+                        """),
                         () => pandorasBoxIpc.IsAutoActiveTimeManeuverEnabled)
                 ]),
             new("NotificationMaster",
                 "NotificationMaster",
-                """
+                Loc.T("""
                 Sends a configurable out-of-game notification if a quest
                 requires manual actions.
-                """,
+                """),
                 new Uri("https://github.com/NightmareXIV/NotificationMaster"),
                 null),
             new("Artisan",
                 "Artisan",
-                """
+                Loc.T("""
                 Automates crafting
-                """,
+                """),
                 new Uri("https://github.com/PunishXIV/Artisan"),
                 new Uri("https://puni.sh/api/plugins"),
                 "/artisan"),
@@ -149,7 +149,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
 
     public override void DrawTab()
     {
-        using var tab = ImRaii.TabItem("Dependencies###Plugins");
+        using var tab = ImRaii.TabItem(Loc.T("Dependencies###Plugins"));
         if (!tab)
             return;
 
@@ -160,10 +160,10 @@ internal sealed class PluginConfigComponent : ConfigComponent
         ImGui.Spacing();
 
         if (allRequiredInstalled)
-            ImGui.TextColored(ImGuiColors.ParsedGreen, "All required plugins are installed.");
+            ImGui.TextColored(ImGuiColors.ParsedGreen, Loc.T("All required plugins are installed."));
         else
             ImGui.TextColored(ImGuiColors.DalamudRed,
-                "Required plugins are missing, Questionable will not work properly.");
+                Loc.T("Required plugins are missing, Questionable will not work properly."));
     }
 
     public void Draw(out bool allRequiredInstalled)
@@ -175,7 +175,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
                                ImGui.GetStyle().ItemSpacing.X;
         }
 
-        ImGui.Text("Questionable requires the following plugins to work:");
+        ImGui.Text(Loc.T("Questionable requires the following plugins to work:"));
         allRequiredInstalled = true;
         using (ImRaii.PushIndent())
         {
@@ -187,13 +187,13 @@ internal sealed class PluginConfigComponent : ConfigComponent
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.Text("Questionable recommends Boss Mod (VBM) for rotation/combat automation.");
+        ImGui.Text(Loc.T("Questionable recommends Boss Mod (VBM) for rotation/combat automation."));
 
         using (ImRaii.Disabled(_combatController.IsRunning))
         {
             using (ImRaii.PushIndent())
             {
-                if (ImGui.RadioButton("No rotation/combat plugin (combat must be done manually)",
+                if (ImGui.RadioButton(Loc.T("No rotation/combat plugin (combat must be done manually)"),
                         _configuration.General.CombatModule == Configuration.ECombatModule.None))
                 {
                     _configuration.General.CombatModule = Configuration.ECombatModule.None;
@@ -203,7 +203,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
                 allRequiredInstalled &= DrawCombatPlugin(Configuration.ECombatModule.BossMod, checklistPadding);
                 allRequiredInstalled &= DrawCombatPlugin(Configuration.ECombatModule.WrathCombo, checklistPadding);
             }
-            ImGui.Text("The following rotation/combat plugin(s) are provided for compatibility and testing purposes:");
+            ImGui.Text(Loc.T("The following rotation/combat plugin(s) are provided for compatibility and testing purposes:"));
             using (ImRaii.PushIndent())
             {
                 allRequiredInstalled &=
@@ -215,7 +215,7 @@ internal sealed class PluginConfigComponent : ConfigComponent
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.Text("The following plugins are recommended, but not required:");
+        ImGui.Text(Loc.T("The following plugins are recommended, but not required:"));
         using (ImRaii.PushIndent())
         {
             foreach (var plugin in _recommendedPlugins)
@@ -306,25 +306,25 @@ internal sealed class PluginConfigComponent : ConfigComponent
             {
                 if (!allDetailsOk && plugin.ConfigCommand != null && plugin.ConfigCommand.StartsWith('/'))
                 {
-                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Cog, "Open configuration"))
+                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Cog, Loc.T("Open configuration")))
                         _commandManager.ProcessCommand(plugin.ConfigCommand);
                 }
             }
             else
             {
-                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, "Open Website"))
+                if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, Loc.T("Open Website")))
                     Util.OpenLink(plugin.WebsiteUri.ToString());
 
                 ImGui.SameLine();
                 if (plugin.DalamudRepositoryUri != null)
                 {
-                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Code, "Open Repository"))
+                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Code, Loc.T("Open Repository")))
                         Util.OpenLink(plugin.DalamudRepositoryUri.ToString());
                 }
                 else
                 {
                     ImGui.AlignTextToFramePadding();
-                    ImGuiComponents.HelpMarker("Available on official Dalamud Repository");
+                    ImGuiComponents.HelpMarker(Loc.T("Available on official Dalamud Repository"));
                 }
             }
         }

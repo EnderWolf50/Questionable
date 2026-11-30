@@ -58,12 +58,12 @@ internal sealed class StopConditionComponent : ConfigComponent
 
     public override void DrawTab()
     {
-        using var tab = ImRaii.TabItem("Stop###StopConditionns");
+        using var tab = ImRaii.TabItem(Loc.T("Stop###StopConditionns"));
         if (!tab)
             return;
 
         bool enabled = Configuration.Stop.Enabled;
-        if (ImGui.Checkbox("Stop Questionable when any of the conditions below are met", ref enabled))
+        if (ImGui.Checkbox(Loc.T("Stop Questionable when any of the conditions below are met"), ref enabled))
         {
             Configuration.Stop.Enabled = enabled;
             Save();
@@ -74,10 +74,10 @@ internal sealed class StopConditionComponent : ConfigComponent
         using (ImRaii.Disabled(!enabled))
         {
             // Level stop condition section
-            ImGui.Text("Stop when character level reaches:");
+            ImGui.Text(Loc.T("Stop when character level reaches:"));
 
             bool levelToStopAfter = Configuration.Stop.LevelToStopAfter;
-            if (ImGui.Checkbox("Enable level stop condition", ref levelToStopAfter))
+            if (ImGui.Checkbox(Loc.T("Enable level stop condition"), ref levelToStopAfter))
             {
                 Configuration.Stop.LevelToStopAfter = levelToStopAfter;
                 Save();
@@ -87,7 +87,7 @@ internal sealed class StopConditionComponent : ConfigComponent
             {
                 int targetLevel = Configuration.Stop.TargetLevel;
                 ImGui.SetNextItemWidth(100);
-                if (ImGui.InputInt("Stop at level", ref targetLevel, 1, 5))
+                if (ImGui.InputInt(Loc.T("Stop at level"), ref targetLevel, 1, 5))
                 {
                     Configuration.Stop.TargetLevel = Math.Max(1, Math.Min(100, targetLevel));
                     Save();
@@ -101,7 +101,7 @@ internal sealed class StopConditionComponent : ConfigComponent
                     if (currentLevel > 0)
                     {
                         ImGui.SameLine();
-                        ImGui.TextDisabled($"(Current: {currentLevel})");
+                        ImGui.TextDisabled(Loc.F("(Current: {0})", currentLevel));
                     }
                 }
             }
@@ -109,7 +109,7 @@ internal sealed class StopConditionComponent : ConfigComponent
             ImGui.Separator();
 
             // Quest completion stop condition section
-            ImGui.Text("Stop when completing any of the quests selected below:");
+            ImGui.Text(Loc.T("Stop when completing any of the quests selected below:"));
 
             _questSelector.DrawSelection();
 
@@ -120,7 +120,7 @@ internal sealed class StopConditionComponent : ConfigComponent
             {
                 using (ImRaii.Disabled(!ImGui.IsKeyDown(ImGuiKey.ModCtrl)))
                 {
-                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Trash, "Clear All"))
+                    if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Trash, Loc.T("Clear All")))
                     {
                         Configuration.Stop.QuestsToStopAfter.Clear();
                         Save();
@@ -128,7 +128,7 @@ internal sealed class StopConditionComponent : ConfigComponent
                 }
 
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    ImGui.SetTooltip("Hold CTRL to enable this button.");
+                    ImGui.SetTooltip(Loc.T("Hold CTRL to enable this button."));
 
                 ImGui.Separator();
             }

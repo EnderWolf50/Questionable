@@ -35,21 +35,21 @@ internal sealed class QuestRewardComponent
 
     public void DrawItemRewards()
     {
-        using var tab = ImRaii.TabItem("Item Rewards");
+        using var tab = ImRaii.TabItem(Loc.T("Item Rewards"));
         if (!tab)
             return;
 
-        ImGui.Checkbox("Show rewards from seasonal event quests", ref _showEventRewards);
+        ImGui.Checkbox(Loc.T("Show rewards from seasonal event quests"), ref _showEventRewards);
         ImGui.Spacing();
 
         ImGui.BulletText(
-            "Only untradeable items are listed (e.g. the Wind-up Airship can be sold on the market board).");
+            Loc.T("Only untradeable items are listed (e.g. the Wind-up Airship can be sold on the market board)."));
 
-        DrawGroup("Mounts", EItemRewardType.Mount);
-        DrawGroup("Minions", EItemRewardType.Minion);
-        DrawGroup("Orchestrion Rolls", EItemRewardType.OrchestrionRoll);
-        DrawGroup("Triple Triad Cards", EItemRewardType.TripleTriadCard);
-        DrawGroup("Fashion Accessories", EItemRewardType.FashionAccessory);
+        DrawGroup(Loc.T("Mounts"), EItemRewardType.Mount);
+        DrawGroup(Loc.T("Minions"), EItemRewardType.Minion);
+        DrawGroup(Loc.T("Orchestrion Rolls"), EItemRewardType.OrchestrionRoll);
+        DrawGroup(Loc.T("Triple Triad Cards"), EItemRewardType.TripleTriadCard);
+        DrawGroup(Loc.T("Fashion Accessories"), EItemRewardType.FashionAccessory);
     }
 
     private void DrawGroup(string label, EItemRewardType type)
@@ -83,7 +83,7 @@ internal sealed class QuestRewardComponent
                     if (!tooltip)
                         continue;
 
-                    ImGui.Text($"Obtained from: {questInfo.Name}");
+                    ImGui.Text(Loc.F("Obtained from: {0}", questInfo.Name));
                     using (ImRaii.PushIndent())
                         _questTooltipComponent.DrawInner(questInfo, false);
                 }

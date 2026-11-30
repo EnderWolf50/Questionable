@@ -54,19 +54,19 @@ internal sealed class QuestTooltipComponent
         if (questInfo is QuestInfo { IsSeasonalEvent: true })
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted("Event");
+            ImGui.TextUnformatted(Loc.T("Event"));
         }
 
         if (questInfo.IsRepeatable)
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted("Repeatable");
+            ImGui.TextUnformatted(Loc.T("Repeatable"));
         }
 
         if (questInfo is QuestInfo { CompletesInstantly: true })
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted("Instant");
+            ImGui.TextUnformatted(Loc.T("Instant"));
         }
 
         if (_questRegistry.TryGetQuest(questInfo.QuestId, out Quest? quest))
@@ -74,22 +74,22 @@ internal sealed class QuestTooltipComponent
             if (quest.Root.Disabled)
             {
                 ImGui.SameLine();
-                ImGui.TextColored(ImGuiColors.DalamudRed, "Disabled");
+                ImGui.TextColored(ImGuiColors.DalamudRed, Loc.T("Disabled"));
             }
 
             if (quest.Root.Author.Count == 1)
-                ImGui.Text($"Author: {quest.Root.Author[0]}");
+                ImGui.Text(Loc.F("Author: {0}", quest.Root.Author[0]));
             else
-                ImGui.Text($"Authors: {string.Join(", ", quest.Root.Author)}");
+                ImGui.Text(Loc.F("Authors: {0}", string.Join(", ", quest.Root.Author)));
 
             if (quest.Root.Comment != null)
-                ImGui.Text($"Comment: {quest.Root.Comment.Split('\n', 2)[0]}");
+                ImGui.Text(Loc.F("Comment: {0}", quest.Root.Comment.Split('\n', 2)[0]));
 
             if (quest.Root.LastChecked.Date != null)
-                ImGui.Text($"Last checked: {quest.Root.LastChecked.Date} by {quest.Root.LastChecked.Username}");
+                ImGui.Text(Loc.F("Last checked: {0} by {1}", quest.Root.LastChecked.Date, quest.Root.LastChecked.Username));
 
             if (questInfo.AlliedSociety != EAlliedSociety.None)
-                ImGui.Text($"Society: {questInfo.AlliedSociety}");
+                ImGui.Text(Loc.F("Society: {0}", questInfo.AlliedSociety));
         }
         else
         {
@@ -119,9 +119,9 @@ internal sealed class QuestTooltipComponent
             if (questInfo.PreviousQuests.Count > 1)
             {
                 if (questInfo.PreviousQuestJoin == EQuestJoin.All)
-                    ImGui.Text("Requires all:");
+                    ImGui.Text(Loc.T("Requires all:"));
                 else if (questInfo.PreviousQuestJoin == EQuestJoin.AtLeastOne)
-                    ImGui.Text("Requires one:");
+                    ImGui.Text(Loc.T("Requires one:"));
             }
 
             foreach (var q in questInfo.PreviousQuests)
@@ -142,7 +142,7 @@ internal sealed class QuestTooltipComponent
                 else
                 {
                     using var _ = ImRaii.Disabled();
-                    _uiUtils.ChecklistItem($"Unknown Quest ({q.QuestId})", ImGuiColors.DalamudGrey,
+                    _uiUtils.ChecklistItem(Loc.F("Unknown Quest ({0})", q.QuestId), ImGuiColors.DalamudGrey,
                         FontAwesomeIcon.Question);
                 }
             }
@@ -151,7 +151,7 @@ internal sealed class QuestTooltipComponent
         if (questInfo is QuestInfo actualQuestInfo)
         {
             if (actualQuestInfo.MoogleDeliveryLevel > 0)
-                ImGui.Text($"Requires Carrier Level {actualQuestInfo.MoogleDeliveryLevel}");
+                ImGui.Text(Loc.F("Requires Carrier Level {0}", actualQuestInfo.MoogleDeliveryLevel));
 
 
             if (counter == 0 && actualQuestInfo.QuestLocks.Count > 0)
@@ -160,12 +160,12 @@ internal sealed class QuestTooltipComponent
                 if (actualQuestInfo.QuestLocks.Count > 1)
                 {
                     if (actualQuestInfo.QuestLockJoin == EQuestJoin.All)
-                        ImGui.Text("Blocked by (if all completed):");
+                        ImGui.Text(Loc.T("Blocked by (if all completed):"));
                     else if (actualQuestInfo.QuestLockJoin == EQuestJoin.AtLeastOne)
-                        ImGui.Text("Blocked by (if at least completed):");
+                        ImGui.Text(Loc.T("Blocked by (if at least completed):"));
                 }
                 else
-                    ImGui.Text("Blocked by (if completed):");
+                    ImGui.Text(Loc.T("Blocked by (if completed):"));
 
                 foreach (var q in actualQuestInfo.QuestLocks)
                 {
@@ -184,12 +184,12 @@ internal sealed class QuestTooltipComponent
                 if (actualQuestInfo.PreviousInstanceContent.Count > 1)
                 {
                     if (questInfo.PreviousQuestJoin == EQuestJoin.All)
-                        ImGui.Text("Requires all:");
+                        ImGui.Text(Loc.T("Requires all:"));
                     else if (questInfo.PreviousQuestJoin == EQuestJoin.AtLeastOne)
-                        ImGui.Text("Requires one:");
+                        ImGui.Text(Loc.T("Requires one:"));
                 }
                 else
-                    ImGui.Text("Requires:");
+                    ImGui.Text(Loc.T("Requires:"));
 
                 foreach (var instanceId in actualQuestInfo.PreviousInstanceContent)
                 {
@@ -204,20 +204,20 @@ internal sealed class QuestTooltipComponent
                 ImGui.Separator();
                 string gcName = actualQuestInfo.GrandCompany switch
                 {
-                    GrandCompany.Maelstrom => "Maelstrom",
-                    GrandCompany.TwinAdder => "Twin Adder",
-                    GrandCompany.ImmortalFlames => "Immortal Flames",
-                    _ => "None",
+                    GrandCompany.Maelstrom => Loc.T("Maelstrom"),
+                    GrandCompany.TwinAdder => Loc.T("Twin Adder"),
+                    GrandCompany.ImmortalFlames => Loc.T("Immortal Flames"),
+                    _ => Loc.T("None"),
                 };
 
                 GrandCompany currentGrandCompany = _questFunctions.GetGrandCompany();
-                _uiUtils.ChecklistItem($"Grand Company: {gcName}", actualQuestInfo.GrandCompany == currentGrandCompany);
+                _uiUtils.ChecklistItem(Loc.F("Grand Company: {0}", gcName), actualQuestInfo.GrandCompany == currentGrandCompany);
             }
 
             if (showItemRewards && actualQuestInfo.ItemRewards.Count > 0)
             {
                 ImGui.Separator();
-                ImGui.Text("Item Rewards:");
+                ImGui.Text(Loc.T("Item Rewards:"));
                 foreach (var reward in actualQuestInfo.ItemRewards)
                 {
                     ImGui.BulletText(reward.Name);
@@ -236,7 +236,7 @@ internal sealed class QuestTooltipComponent
             name += $" {SeIconChar.ItemLevel.ToIconString()}";
 
         if (questInfo.IsMainScenarioQuest)
-            name += $" ({questInfo.QuestId}, MSQ)";
+            name += Loc.F(" ({0}, MSQ)", questInfo.QuestId);
         else
             name += $" ({questInfo.QuestId})";
 

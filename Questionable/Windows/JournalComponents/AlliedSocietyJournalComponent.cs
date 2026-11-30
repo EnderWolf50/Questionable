@@ -20,7 +20,7 @@ namespace Questionable.Windows.JournalComponents;
 internal sealed class AlliedSocietyJournalComponent
 {
     private static readonly string[] RankNames =
-        ["Neutral", "Recognized", "Friendly", "Trusted", "Respected", "Honored", "Sworn", "Allied"];
+        [Loc.T("Neutral"), Loc.T("Recognized"), Loc.T("Friendly"), Loc.T("Trusted"), Loc.T("Respected"), Loc.T("Honored"), Loc.T("Sworn"), Loc.T("Allied")];
 
     private readonly QuestFunctions _questFunctions;
     private readonly QuestController _questController;
@@ -53,19 +53,19 @@ internal sealed class AlliedSocietyJournalComponent
 
     public void DrawAlliedSocietyQuests()
     {
-        using var tab = ImRaii.TabItem("Allied Societies");
+        using var tab = ImRaii.TabItem(Loc.T("Allied Societies"));
         if (!tab)
             return;
         bool addPending = false;
         #if DEBUG
-        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Plus, "Add"))
+        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Plus, Loc.T("Add")))
             addPending = true;
         ImGui.SameLine();
         #endif
 
         unsafe {
             uint allowances = QuestManager.Instance()->GetBeastTribeAllowance();
-            ImGui.Text($"Remaining: {allowances}/12");
+            ImGui.Text(Loc.F("Remaining: {0}/12", allowances));
         }
 
         foreach (EAlliedSociety alliedSociety in Enum.GetValues<EAlliedSociety>().Where(x => x != EAlliedSociety.None))
@@ -164,7 +164,7 @@ internal sealed class AlliedSocietyJournalComponent
         }
         string checklistItem = $"{questInfo.Name} ({tooltipText}) {lastChecked}";
         if (fate)
-            checklistItem = "(FATE) " + checklistItem;
+            checklistItem = Loc.T("(FATE) ") + checklistItem;
         if (_uiUtils.ChecklistItem(checklistItem, color, icon))
             _questTooltipComponent.Draw(questInfo);
         if (addPending && (color.Equals(ImGuiColors.DalamudRed) || color.Equals(ImGuiColors.DPSRed)))

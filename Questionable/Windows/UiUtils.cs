@@ -23,24 +23,24 @@ internal sealed class UiUtils
     public (Vector4 Color, FontAwesomeIcon Icon, string Status) GetQuestStyle(ElementId elementId)
     {
         if (_questFunctions.IsQuestAccepted(elementId))
-            return (ImGuiColors.DalamudYellow, FontAwesomeIcon.PersonWalkingArrowRight, "Active");
+            return (ImGuiColors.DalamudYellow, FontAwesomeIcon.PersonWalkingArrowRight, Loc.T("Active"));
         else if (elementId is QuestId questId && _questFunctions.IsDailyAlliedSocietyQuestAndAvailableToday(questId))
         {
             if (!_questFunctions.IsReadyToAcceptQuest(questId))
-                return (ImGuiColors.ParsedGreen, FontAwesomeIcon.Check, "Complete");
+                return (ImGuiColors.ParsedGreen, FontAwesomeIcon.Check, Loc.T("Complete"));
             else if (_questFunctions.IsQuestComplete(questId))
-                return (ImGuiColors.ParsedBlue, FontAwesomeIcon.Running, "Available");
+                return (ImGuiColors.ParsedBlue, FontAwesomeIcon.Running, Loc.T("Available"));
             else
-                return (ImGuiColors.DalamudYellow, FontAwesomeIcon.Running, "Available");
+                return (ImGuiColors.DalamudYellow, FontAwesomeIcon.Running, Loc.T("Available"));
         }
         else if (_questFunctions.IsQuestAcceptedOrComplete(elementId))
-            return (ImGuiColors.ParsedGreen, FontAwesomeIcon.Check, "Complete");
+            return (ImGuiColors.ParsedGreen, FontAwesomeIcon.Check, Loc.T("Complete"));
         else if (_questFunctions.IsQuestUnobtainable(elementId))
-            return (ImGuiColors.DalamudGrey, FontAwesomeIcon.Minus, "Unobtainable");
+            return (ImGuiColors.DalamudGrey, FontAwesomeIcon.Minus, Loc.T("Unobtainable"));
         else if (_questFunctions.IsQuestLocked(elementId))
-            return (ImGuiColors.DalamudRed, FontAwesomeIcon.Times, "Locked");
+            return (ImGuiColors.DalamudRed, FontAwesomeIcon.Times, Loc.T("Locked"));
         else
-            return (ImGuiColors.DalamudYellow, FontAwesomeIcon.Running, "Available");
+            return (ImGuiColors.DalamudYellow, FontAwesomeIcon.Running, Loc.T("Available"));
     }
 
     public static (Vector4 color, FontAwesomeIcon icon) GetInstanceStyle(ushort instanceId)

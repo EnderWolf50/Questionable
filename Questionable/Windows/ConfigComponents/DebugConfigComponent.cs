@@ -17,17 +17,17 @@ internal sealed class DebugConfigComponent : ConfigComponent
 
     public override void DrawTab()
     {
-        using var tab = ImRaii.TabItem("Advanced###Debug");
+        using var tab = ImRaii.TabItem(Loc.T("Advanced###Debug"));
         if (!tab)
             return;
 
         ImGui.TextColored(ImGuiColors.DalamudRed,
-            "Enabling any option here may cause unexpected behavior. Use at your own risk.");
+            Loc.T("Enabling any option here may cause unexpected behavior. Use at your own risk."));
 
         ImGui.Separator();
 
         bool debugOverlay = Configuration.Advanced.DebugOverlay;
-        if (ImGui.Checkbox("Enable debug overlay", ref debugOverlay))
+        if (ImGui.Checkbox(Loc.T("Enable debug overlay"), ref debugOverlay))
         {
             Configuration.Advanced.DebugOverlay = debugOverlay;
             Save();
@@ -38,7 +38,7 @@ internal sealed class DebugConfigComponent : ConfigComponent
             using (ImRaii.PushIndent())
             {
                 bool combatDataOverlay = Configuration.Advanced.CombatDataOverlay;
-                if (ImGui.Checkbox("Enable combat data overlay", ref combatDataOverlay))
+                if (ImGui.Checkbox(Loc.T("Enable combat data overlay"), ref combatDataOverlay))
                 {
                     Configuration.Advanced.CombatDataOverlay = combatDataOverlay;
                     Save();
@@ -47,7 +47,7 @@ internal sealed class DebugConfigComponent : ConfigComponent
         }
 
         bool highlightNpc = Configuration.Advanced.HighlightSelectedNpc;
-        if (ImGui.Checkbox("Highlight NPCs related to the current quest sequence", ref highlightNpc))
+        if (ImGui.Checkbox(Loc.T("Highlight NPCs related to the current quest sequence"), ref highlightNpc))
         {
             Configuration.Advanced.HighlightSelectedNpc = highlightNpc;
             Save();
@@ -61,7 +61,7 @@ internal sealed class DebugConfigComponent : ConfigComponent
                 var highlightColorValues = Enum.GetValues<ObjectHighlightColor>();
                 var selectedHighlightColor = Array.IndexOf(highlightColorValues, Configuration.Advanced.HighlightColor);
                 ImGui.SetNextItemWidth(150f);
-                if (ImGui.Combo("Highlight Color", ref selectedHighlightColor, highlightColorNames, highlightColorNames.Length))
+                if (ImGui.Combo(Loc.T("Highlight Color"), ref selectedHighlightColor, highlightColorNames, highlightColorNames.Length))
                 {
                     Configuration.Advanced.HighlightColor = (ObjectHighlightColor)selectedHighlightColor;
                     Save();
@@ -70,14 +70,14 @@ internal sealed class DebugConfigComponent : ConfigComponent
         }
 
         bool neverFly = Configuration.Advanced.NeverFly;
-        if (ImGui.Checkbox("Disable flying (even if unlocked for the zone)", ref neverFly))
+        if (ImGui.Checkbox(Loc.T("Disable flying (even if unlocked for the zone)"), ref neverFly))
         {
             Configuration.Advanced.NeverFly = neverFly;
             Save();
         }
 
         bool additionalStatusInformation = Configuration.Advanced.AdditionalStatusInformation;
-        if (ImGui.Checkbox("Draw additional status information", ref additionalStatusInformation))
+        if (ImGui.Checkbox(Loc.T("Draw additional status information"), ref additionalStatusInformation))
         {
             Configuration.Advanced.AdditionalStatusInformation = additionalStatusInformation;
             Save();
@@ -93,27 +93,27 @@ internal sealed class DebugConfigComponent : ConfigComponent
             using (ImRaii.PushIndent())
             {
                 ImGui.AlignTextToFramePadding();
-                if (ImGui.Checkbox("Show Tracked Quests", ref showTracked))
+                if (ImGui.Checkbox(Loc.T("Show Tracked Quests"), ref showTracked))
                 {
                     Configuration.Advanced.ShowTracked = showTracked;
                     Save();
                 }
-                if (ImGui.Checkbox("Show Accepted/Complete Daily Quests", ref showDailies))
+                if (ImGui.Checkbox(Loc.T("Show Accepted/Complete Daily Quests"), ref showDailies))
                 {
                     Configuration.Advanced.ShowDailies = showDailies;
                     Save();
                 }
-                if (ImGui.Checkbox("Show Director info", ref showDirector))
+                if (ImGui.Checkbox(Loc.T("Show Director info"), ref showDirector))
                 {
                     Configuration.Advanced.ShowDirector = showDirector;
                     Save();
                 }
-                if (ImGui.Checkbox("Show Action Manager", ref showActionManager))
+                if (ImGui.Checkbox(Loc.T("Show Action Manager"), ref showActionManager))
                 {
                     Configuration.Advanced.ShowActionManager = showActionManager;
                     Save();
                 }
-                if (ImGui.Checkbox("Show NG+ Chapter", ref showNewGamePlus))
+                if (ImGui.Checkbox(Loc.T("Show NG+ Chapter"), ref showNewGamePlus))
                 {
                     Configuration.Advanced.ShowNewGamePlus = showNewGamePlus;
                     Save();
@@ -123,12 +123,12 @@ internal sealed class DebugConfigComponent : ConfigComponent
 
         ImGui.Separator();
 
-        ImGui.Text("AutoDuty Settings");
+        ImGui.Text(Loc.T("AutoDuty Settings"));
         using (ImRaii.PushIndent())
         {
             ImGui.AlignTextToFramePadding();
             bool disableAutoDutyBareMode = Configuration.Advanced.DisableAutoDutyBareMode;
-            if (ImGui.Checkbox("Use Pre-Loop/Loop/Post-Loop settings", ref disableAutoDutyBareMode))
+            if (ImGui.Checkbox(Loc.T("Use Pre-Loop/Loop/Post-Loop settings"), ref disableAutoDutyBareMode))
             {
                 Configuration.Advanced.DisableAutoDutyBareMode = disableAutoDutyBareMode;
                 Save();
@@ -136,103 +136,103 @@ internal sealed class DebugConfigComponent : ConfigComponent
 
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                "Typically, the loop settings for AutoDuty are disabled when running dungeons with Questionable, since they can cause issues (or even shut down your PC).");
+                Loc.T("Typically, the loop settings for AutoDuty are disabled when running dungeons with Questionable, since they can cause issues (or even shut down your PC)."));
         }
 
         ImGui.Separator();
-        ImGui.Text("Quest/Interaction Skips");
+        ImGui.Text(Loc.T("Quest/Interaction Skips"));
         using (ImRaii.PushIndent())
         {
             bool skipAetherCurrents = Configuration.Advanced.SkipAetherCurrents;
-            if (ImGui.Checkbox("Don't pick up aether currents/aether current quests", ref skipAetherCurrents))
+            if (ImGui.Checkbox(Loc.T("Don't pick up aether currents/aether current quests"), ref skipAetherCurrents))
             {
                 Configuration.Advanced.SkipAetherCurrents = skipAetherCurrents;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("If not done during the MSQ by Questionable, you have to manually pick up any missed aether currents/quests. There is no way to automatically pick up all missing aether currents.");
+            ImGuiComponents.HelpMarker(Loc.T("If not done during the MSQ by Questionable, you have to manually pick up any missed aether currents/quests. There is no way to automatically pick up all missing aether currents."));
 
             bool skipClassJobQuests = Configuration.Advanced.SkipClassJobQuests;
-            if (ImGui.Checkbox("Don't pick up class/job/role quests", ref skipClassJobQuests))
+            if (ImGui.Checkbox(Loc.T("Don't pick up class/job/role quests"), ref skipClassJobQuests))
             {
                 Configuration.Advanced.SkipClassJobQuests = skipClassJobQuests;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("Class and job skills for A Realm Reborn, Heavensward and (for the Lv70 skills) Stormblood are locked behind quests. Not recommended if you plan on queueing for instances with duty finder/party finder.");
+            ImGuiComponents.HelpMarker(Loc.T("Class and job skills for A Realm Reborn, Heavensward and (for the Lv70 skills) Stormblood are locked behind quests. Not recommended if you plan on queueing for instances with duty finder/party finder."));
 
             bool skipARealmRebornHardModePrimals = Configuration.Advanced.SkipARealmRebornHardModePrimals;
-            if (ImGui.Checkbox("Don't pick up ARR hard mode primal quests", ref skipARealmRebornHardModePrimals))
+            if (ImGui.Checkbox(Loc.T("Don't pick up ARR hard mode primal quests"), ref skipARealmRebornHardModePrimals))
             {
                 Configuration.Advanced.SkipARealmRebornHardModePrimals = skipARealmRebornHardModePrimals;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward.");
+            ImGuiComponents.HelpMarker(Loc.T("Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward."));
 
             bool skipCrystalTowerRaids = Configuration.Advanced.SkipCrystalTowerRaids;
-            if (ImGui.Checkbox("Don't pick up Crystal Tower quests", ref skipCrystalTowerRaids))
+            if (ImGui.Checkbox(Loc.T("Don't pick up Crystal Tower quests"), ref skipCrystalTowerRaids))
             {
                 Configuration.Advanced.SkipCrystalTowerRaids = skipCrystalTowerRaids;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward.");
+            ImGuiComponents.HelpMarker(Loc.T("Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward."));
 
             bool preventQuestCompletion = Configuration.Advanced.PreventQuestCompletion;
-            if (ImGui.Checkbox("Prevent quest completion", ref preventQuestCompletion))
+            if (ImGui.Checkbox(Loc.T("Prevent quest completion"), ref preventQuestCompletion))
             {
                 Configuration.Advanced.PreventQuestCompletion = preventQuestCompletion;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("When enabled, Questionable will not attempt to turn-in and complete quests. This will do everything automatically except the final turn-in step.");
+            ImGuiComponents.HelpMarker(Loc.T("When enabled, Questionable will not attempt to turn-in and complete quests. This will do everything automatically except the final turn-in step."));
 
             bool namazuPreferCraft = Configuration.Advanced.NamazuPreferCraft;
-            if (ImGui.Checkbox("Namazu: prefer Crafting job over Gatherer", ref namazuPreferCraft))
+            if (ImGui.Checkbox(Loc.T("Namazu: prefer Crafting job over Gatherer"), ref namazuPreferCraft))
             {
                 Configuration.Advanced.NamazuPreferCraft = namazuPreferCraft;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("Namazu tribe quests can be done as either DoH or DoL, this lets you set that preference.");
+            ImGuiComponents.HelpMarker(Loc.T("Namazu tribe quests can be done as either DoH or DoL, this lets you set that preference."));
 
             bool showWindowOnStart = Configuration.Advanced.ShowWindowOnStart;
-            if (ImGui.Checkbox("Show window on start", ref showWindowOnStart))
+            if (ImGui.Checkbox(Loc.T("Show window on start"), ref showWindowOnStart))
             {
                 Configuration.Advanced.ShowWindowOnStart = showWindowOnStart;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("When enabled, Questionable's progress window will show when the plugin is loaded.");
+            ImGuiComponents.HelpMarker(Loc.T("When enabled, Questionable's progress window will show when the plugin is loaded."));
 
             bool startMinimized = Configuration.Advanced.StartMinimized;
-            if (ImGui.Checkbox("Start minimized", ref startMinimized))
+            if (ImGui.Checkbox(Loc.T("Start minimized"), ref startMinimized))
             {
                 Configuration.Advanced.StartMinimized = startMinimized;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("When enabled, Questionable's progress window will be in its minimized state when loaded.");
+            ImGuiComponents.HelpMarker(Loc.T("When enabled, Questionable's progress window will be in its minimized state when loaded."));
 
             #if DEBUG
             bool openEditor = Configuration.Advanced.OpenEditor;
-            if (ImGui.Checkbox("Open editor when starting quest", ref openEditor))
+            if (ImGui.Checkbox(Loc.T("Open editor when starting quest"), ref openEditor))
             {
                 Configuration.Advanced.OpenEditor = openEditor;
                 Save();
             }
 
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker("When enabled, Questionable will open the path for the current quest in your default text editor.");
+            ImGuiComponents.HelpMarker(Loc.T("When enabled, Questionable will open the path for the current quest in your default text editor."));
             #endif
         }
     }

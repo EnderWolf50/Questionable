@@ -65,7 +65,7 @@ internal static class EquipRecommended
             {
                 if (!IsAllRecommendeGearEquipped())
                 {
-                    chatGui.Print("Equipping recommended gear.", CommandHandler.MessageTag, CommandHandler.TagColor);
+                    chatGui.Print(Loc.T("Equipping recommended gear."), CommandHandler.MessageTag, CommandHandler.TagColor);
                     recommendedEquipModule->EquipRecommendedGear();
                     _continueAt = DateTime.Now.AddSeconds(1);
                 }

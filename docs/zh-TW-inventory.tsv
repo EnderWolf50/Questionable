@@ -2131,7 +2131,7 @@ f3a9c6b253	Questionable/Validation/Validators/JsonSchemaValidator.cs	29	preserve
 6f68fed368	Questionable/Validation/Validators/NextQuestValidator.cs	20	translate	P2	Next quest should not reference itself			
 fd9694cc5d	Questionable/Validation/Validators/QuestDisabledValidator.cs	19	translate	P2	Quest is disabled	Quest=任務#Addon:12723:0		
 9893933d95	Questionable/Validation/Validators/SayValidator.cs	41	translate	P2	Invalid chat message: {0}			
-76f2e95d0a	Questionable/Validation/Validators/SinglePlayerInstanceValidator.cs	38	translate	P2	Single player instance {0} not used	instance=分線#glossary		
+76f2e95d0a	Questionable/Validation/Validators/SinglePlayerInstanceValidator.cs	38	translate	P2	Single player instance {0} not used			
 a773f61678	Questionable/Validation/Validators/UniqueSinglePlayerInstanceValidator.cs	27	translate	P2	Duplicate singleplayer duty index: {0}			
 1772e2d51f	Questionable/Validation/Validators/UniqueStartStopValidator.cs	30	translate	P2	Unexpected AcceptQuest step			
 048b5565d0	Questionable/Validation/Validators/UniqueStartStopValidator.cs	44	translate	P2	No AcceptQuest step			
@@ -2284,7 +2284,7 @@ bf02e2e25b	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	61	pre
 7a38de2a54	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	73	preserve	-	https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json			
 cffb366e97	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	102	preserve	-	CBT (formerly known as Automaton)			plugin name
 26e68744c0	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	103	preserve	-	Automaton			plugin name
-f204890961	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	104	translate	P1	Automaton is a collection of automation-related tweaks.		Automaton 是一組自動化相關的調整功能。	
+f204890961	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	104	translate	P1	Automaton is a collection of automation-related tweaks.	automation=自動化#glossary	Automaton 是一組自動化相關的調整功能。	
 8a9a18cb33	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	107	preserve	-	https://github.com/Jaksuhn/Automaton			
 de701da321	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	108	preserve	-	https://puni.sh/api/repository/croizat			
 86d86a1d73	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	109	preserve	-	/cbt			
@@ -2312,7 +2312,7 @@ eefbbc4ed6	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	140	pr
 1265f5f95e	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	163	translate	P1	All required plugins are installed.		已安裝所有必要插件。	
 fb7958d438	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	166	translate	P1	Required plugins are missing, Questionable will not work properly.		缺少必要插件，Questionable 將無法正常運作。	
 a0f53a6061	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	178	translate	P1	Questionable requires the following plugins to work:		Questionable 需要以下插件才能運作：	
-3b6cc301a4	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	190	translate	P1	Questionable recommends Boss Mod (VBM) for rotation/combat automation.	!boss=頭目#glossary	Questionable 建議使用 Boss Mod (VBM) 進行技能循環／戰鬥自動化。	
+3b6cc301a4	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	190	translate	P1	Questionable recommends Boss Mod (VBM) for rotation/combat automation.	!boss=頭目#glossary;!mod=模組#glossary;automation=自動化#glossary	Questionable 建議使用 Boss Mod (VBM) 進行技能循環／戰鬥自動化。	
 1de9b0a949	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	196	translate	P1	No rotation/combat plugin (combat must be done manually)	plugin=插件#glossary	不使用技能循環／戰鬥插件（必須手動戰鬥）	
 69abcefa05	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	206	translate	P1	The following rotation/combat plugin(s) are provided for compatibility and testing purposes:	plugin=插件#glossary	以下技能循環／戰鬥插件僅為相容性與測試目的而提供：	
 f6e93b8167	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	218	translate	P1	The following plugins are recommended, but not required:		建議安裝以下插件，但非必要：	
@@ -2446,7 +2446,7 @@ fbe8333005	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	1
 039ed6d871	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	165	translate	P1	Name		名稱	
 abda0facbb	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	166	translate	P1	Supported		支援	
 bf95fa3695	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	167	translate	P1	Collected	Collected=已收集#Addon:11667:0	已收集	
-c1b7ce54ba	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	174	translate	P1	No area, gathering point or item matches your search text.		沒有地區、採集點或道具符合你的搜尋文字。	
+c1b7ce54ba	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	174	translate	P1	No area, gathering point or item matches your search text.	gathering point=採集點#glossary	沒有地區、採集點或道具符合你的搜尋文字。	
 56e9151857	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	225	translate	P1	{0} ({1} Lv. {2})		{0}（{1} Lv. {2}）	
 6bb2e63f8f	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	255	preserve	-	{0} - 			
 3f8e16cea1	Questionable/Windows/JournalComponents/GatheringJournalComponent.cs	255	preserve	-	???			

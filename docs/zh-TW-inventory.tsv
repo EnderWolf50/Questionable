@@ -2529,7 +2529,7 @@ f7d66f31e0	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	198	p
 2600a31d8d	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	200	preserve	-	{0}w			
 b310a82cf3	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	202	preserve	-				
 3d8ce0950d	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	202	parser	-	FATE			
-9e57016170	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	229	translate	P1	<no reason specified>		<未指定原因>	
+9e57016170	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	229	preserve	-	<no reason specified>			sentinel compared against quest.Root.Comment, never displayed
 69a64b4234	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	236	translate	P1	This quest is not available.	!Not Available=現在無法領取任務。#Addon:3681:0	此任務無法接取。	
 59fd9327e8	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	241	translate	P1	This quest requires completing a FATE.{0}	FATE=F.A.T.E.#Addon:5768:0	此任務需要完成 F.A.T.E.。{0}	
 caa9e29991	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	249	translate	P1	This quest could not be loaded.		無法載入此任務。	

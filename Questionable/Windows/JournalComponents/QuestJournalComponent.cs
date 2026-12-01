@@ -226,7 +226,7 @@ internal sealed class QuestJournalComponent
 
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + spacing);
         string defaultReason;
-        var reason = defaultReason = Loc.T("<no reason specified>");
+        var reason = defaultReason = "<no reason specified>";
         if (quest != null)
             reason = (quest.Root.Comment ?? defaultReason).Split('\n', 2)[0];
 

@@ -1557,7 +1557,7 @@ ad6384658b	Questionable/Controller/Steps/Interactions/Duty.cs	53	log	-	StartAuto
 6eba40bd8c	Questionable/Controller/Steps/Interactions/Duty.cs	78	log	-	Equipped items unavailable			
 7a38ce5537	Questionable/Controller/Steps/Interactions/Duty.cs	84	translate	P0	Could not use AutoDuty to queue for {0}, required item level: {1}, current item level: {2}.	!Item Level=等級#Addon:5433:0;!Item Level=物品品級#Addon:7873:0;Item Level=物品品級#Addon:7873:0	無法使用 AutoDuty 排 {0}，需要的物品品級：{1}，目前的物品品級：{2}。	
 54acd75f20	Questionable/Controller/Steps/Interactions/Duty.cs	100	log	-	Failed to get territory ID for content finder condition			
-08faceab33	Questionable/Controller/Steps/Interactions/Duty.cs	114	log	-	Wait(AutoDuty, left instance {0})	instance=分線#glossary		
+08faceab33	Questionable/Controller/Steps/Interactions/Duty.cs	114	log	-	Wait(AutoDuty, left instance {0})	instance=分流#glossary		
 448167563c	Questionable/Controller/Steps/Interactions/Duty.cs	128	log	-	Failed to get territory ID for content finder condition			
 03e6c5ae50	Questionable/Controller/Steps/Interactions/Duty.cs	142	log	-	OpenDutyFinder({0})			
 76d3a98784	Questionable/Controller/Steps/Interactions/Emote.cs	43	log	-	Emote({0} on {1})	Emote=做出動作#Addon:635:0		
@@ -1594,11 +1594,11 @@ dc4acc9f26	Questionable/Controller/Steps/Interactions/Say.cs	40	log	-	Say({0})	S
 0467cc760f	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	61	log	-	Wait(resurrection)			
 17225201a4	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	67	log	-	Wait(Phase 2)	Phase=工程#Addon:6638:0		
 1f1c1ce7bf	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	81	log	-	Wait(moving to Ovoo)			
-a6557777d0	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	100	log	-	Wait(BossMod, entered instance {0})	instance=分線#glossary		
+a6557777d0	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	100	log	-	Wait(BossMod, entered instance {0})	instance=分流#glossary		
 0f0c15d124	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	133	log	-	BossMod.EnableAi({0})			
 3cc7b97d1e	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	133	log	-	Passive			
 72d175d52c	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	133	preserve	-	AutoPull			
-6810f50cea	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	152	log	-	Wait(BossMod, left instance {0})	instance=分線#glossary		
+6810f50cea	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	152	log	-	Wait(BossMod, left instance {0})	instance=分流#glossary		
 d4aa670dd7	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	176	log	-	Navmesh: {0}%			
 0cfee01bc1	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	184	preserve	-	BossMod.DisableAi			
 d5aa27b9da	Questionable/Controller/Steps/Interactions/SinglePlayerDuty.cs	204	log	-	SetTarget({0})			
@@ -2476,7 +2476,7 @@ f7d66f31e0	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	198	p
 2600a31d8d	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	200	preserve	-	{0}w			
 b310a82cf3	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	202	preserve	-				
 3d8ce0950d	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	202	parser	-	FATE			
-9e57016170	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	229	internal-id	-	<no reason specified>			
+9e57016170	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	229	translate	P1	<no reason specified>		<未指定原因>	
 69a64b4234	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	236	translate	P1	This quest is not available.	!Not Available=現在無法領取任務。#Addon:3681:0	此任務無法接取。	
 59fd9327e8	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	241	translate	P1	This quest requires completing a FATE.{0}	FATE=F.A.T.E.#Addon:5768:0	此任務需要完成 F.A.T.E.。{0}	
 caa9e29991	Questionable/Windows/JournalComponents/QuestJournalComponent.cs	249	translate	P1	This quest could not be loaded.		無法載入此任務。	
@@ -2656,9 +2656,9 @@ adf9eb4654	Questionable/Windows/QuestComponents/CreationUtilsComponent.cs	370	ex
 68df86ef80	Questionable/Windows/QuestComponents/EventInfoComponent.cs	22	preserve	-	ReSharper			
 c8aec76f5d	Questionable/Windows/QuestComponents/EventInfoComponent.cs	22	preserve	-	CollectionNeverUpdated.Local			
 1be2d97375	Questionable/Windows/QuestComponents/EventInfoComponent.cs	25	translate	P1	Limited Time Items	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0	期間限定道具	
-9f3571d2b9	Questionable/Windows/QuestComponents/EventInfoComponent.cs	26	preserve	-	Blunderville			seasonal event name; the index has no festival names
-b9ed32a536	Questionable/Windows/QuestComponents/EventInfoComponent.cs	27	preserve	-	All Saints' Wake 2025			seasonal event name; the index has no festival names
-bac4802fce	Questionable/Windows/QuestComponents/EventInfoComponent.cs	28	preserve	-	The Rising 2025			seasonal event name; the index has no festival names
+9f3571d2b9	Questionable/Windows/QuestComponents/EventInfoComponent.cs	26	translate	P1	Blunderville		金碟巨豆中心	wrapped at use: Questionable/Windows/QuestComponents/EventInfoComponent.cs:82,85; from Item:41437:0 金碟巨豆中心勝者王冠
+b9ed32a536	Questionable/Windows/QuestComponents/EventInfoComponent.cs	27	translate	P1	All Saints' Wake 2025		守護天節 2025	wrapped at use: Questionable/Windows/QuestComponents/EventInfoComponent.cs:82,85; from Item:16795:0 管弦樂琴樂譜：守護天節
+bac4802fce	Questionable/Windows/QuestComponents/EventInfoComponent.cs	28	translate	P1	The Rising 2025		新生祭 2025	wrapped at use: Questionable/Windows/QuestComponents/EventInfoComponent.cs:82,85; from Item:40664:0 新生祭宣傳海報
 76ccb04821	Questionable/Windows/QuestComponents/EventInfoComponent.cs	56	preserve	-	ReSharper			
 cf35124680	Questionable/Windows/QuestComponents/EventInfoComponent.cs	56	preserve	-	UnusedMember.Local			
 934d664b50	Questionable/Windows/QuestComponents/EventInfoComponent.cs	82	preserve	-	{0} ({1})			

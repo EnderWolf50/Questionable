@@ -79,10 +79,10 @@ internal sealed class EventInfoComponent
                 culture: CultureInfo.InvariantCulture,
                 minUnit: TimeUnit.Minute,
                 maxUnit: TimeUnit.Day);
-            ImGui.Text($"{eventQuest.Name} ({time})");
+            ImGui.Text($"{Loc.T(eventQuest.Name)} ({time})");
         }
         else
-            ImGui.Text(eventQuest.Name);
+            ImGui.Text(Loc.T(eventQuest.Name));
 
         List<ElementId> startableQuests = eventQuest.QuestIds.Where(x =>
                 _questRegistry.IsKnownQuest(x) &&

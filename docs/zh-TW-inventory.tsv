@@ -2174,7 +2174,7 @@ bdfb0b1c09	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	174	tra
 31f2a09a5a	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	177	translate	P1	Don't pick up Crystal Tower quests	Crystal Tower=水晶塔#PlaceName:420:0	不接取水晶塔任務	
 34fa949ac7	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	184	translate	P1	Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward.	Crystal Tower=水晶塔#PlaceName:420:0;A Time to Every Purpose=慶功會為誰而開#Quest:65961:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0	2.55 版任務「慶功會為誰而開」與開始蒼天伊修加爾德都需要完成水晶塔大型任務。	
 53089486b1	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	187	translate	P1	Prevent quest completion		阻止完成任務	
-20d994742b	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	194	translate	P1	When enabled, Questionable will not attempt to turn-in and complete quests. This will do everything automatically except the final turn-in step.		啟用時，Questionable 不會嘗試遞交與完成任務。除了最後的遞交步驟以外，其他都會自動進行。	
+20d994742b	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	194	translate	P1	When enabled, Questionable will not attempt to turn-in and complete quests. This will do everything automatically except the final turn-in step.		啟用時，Questionable 不會嘗試繳交與完成任務。除了最後的繳交步驟以外，其他都會自動進行。	
 f1cdb69612	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	197	translate	P1	Namazu: prefer Crafting job over Gatherer	Crafting=製作特性#Addon:273:0;Crafting=能工巧匠#Addon:13233:0;Gatherer=大地使者#Addon:1295:0	鯰魚精：優先使用能工巧匠而非大地使者	
 565a14dce5	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	204	translate	P1	Namazu tribe quests can be done as either DoH or DoL, this lets you set that preference.		鯰魚精友好部族任務可以用能工巧匠或大地使者完成，此選項可設定偏好。	
 a6c4b0ccaa	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	207	translate	P1	Show window on start		啟動時顯示視窗	
@@ -2267,7 +2267,7 @@ a58bcbc436	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	31	pre
 0ae06d3afa	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	36	preserve	-	https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json			
 4e9a811fe6	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	37	preserve	-	TextAdvance			
 5a683ddaaa	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	38	preserve	-	TextAdvance			
-db57399424	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	39	translate	P1	Automatically accepts and turns in quests, skips cutscenes\nand dialogue.		自動接受與遞交任務，略過過場動畫\n與對話。	
+db57399424	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	39	translate	P1	Automatically accepts and turns in quests, skips cutscenes\nand dialogue.		自動接受與繳交任務，略過過場動畫\n與對話。	
 7f2595aa82	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	43	preserve	-	https://github.com/NightmareXIV/TextAdvance			
 a4be385e5c	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	44	preserve	-	https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json			
 b0e4017b11	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	52	preserve	-	Boss Mod (VBM)	boss=頭目#glossary		plugin name

@@ -28,6 +28,7 @@ The base was checked for the usual Taiwan failure patterns, and none fails:
 - Signatures: `python scripts/sigscan.py Questionable` in the home repo found 1 pattern, the mandatory camera hook in `Questionable/Functions/CameraFunctions.cs:37`, with 1 match. All 1,693 `MemberFunction` and `StaticAddress` signatures in the Taiwan `FFXIVClientStructs.dll` also match the Taiwan executable.
 - Traditional Chinese gap round (2026-12-01): the seasonal event names in `Questionable/Windows/QuestComponents/EventInfoComponent.cs` go through `Loc.T` where they are drawn (Blunderville, All Saints' Wake and The Rising take the Taiwan names in the item names 金碟巨豆中心勝者王冠, 管弦樂琴樂譜：守護天節 and 新生祭宣傳海報), and the journal's default disable reason `<no reason specified>` (`QuestJournalComponent.cs`) is wrapped. The catalog has 417 entries.
 - Traditional Chinese kept-English decisions (2026-12-01): replaced the kept English `Action Manager`, `ARR`, `Auto Active Time Maneuver`, `Pre-Loop`, `Loop` and `Post-Loop` inside translated labels in `Questionable/Localization/zh-TW.json` with `技能管理器`, `新生艾奧傑亞`, `自動完成 QTE`, `迴圈前`, `迴圈` and `迴圈後`.
+- Translate the job and expansion names that came from `EClassJob.ToFriendlyString` (LLib, an upstream submodule, left unedited) and `EExpansionVersion.ToFriendlyString`: `Questionable/EnumNames.cs` maps each value to a `Loc.T` literal, job names from the Taiwan `ClassJob` sheet (`White Mage` 白魔道士) and expansion names as the user rendered them (`A Realm Reborn` 新生艾奧傑亞 … `Dawntrail` 黃金遺產). Used in the General tab's preferred combat, crafting and gathering job combos (built when the tab is created, like their existing first entry), the Duties and Single Player Duties expansion and job headers, and the Gathering journal's expansion rows. A header or tree node whose text is its ImGui ID keeps the English text as its ID through `EnumNames.Label`; outside `tw` every text and ID is exactly upstream. Config keys (`expansion.ToString()`, `classJob.ToString()`) stay English.
 
 ## Build and package
 
@@ -56,6 +57,8 @@ Confirmed in game: none.
 Pending for the gap round: with Dalamud's language `tw`, check that the event list in the Questing window shows 金碟巨豆中心, 守護天節 2025 and 新生祭 2025 while those events run, and that a disabled quest without a comment shows <未指定原因> in the journal; with English, the same places show English.
 
 Pending for kept-English decisions: with Dalamud's language `tw`, check that the Advanced, General, Plugins config tabs and the Priority window show 技能管理器, 新生艾奧傑亞, 自動完成 QTE, and 迴圈前／迴圈／迴圈後; with English, they show the original English.
+
+Pending for job and expansion names: with Dalamud's language `tw`, check the General tab's three preferred job combos, the Duties and Single Player Duties tabs' expansion and job headers (opening one, reloading the plugin: it stays open) and the Gathering journal's expansion rows show Chinese; after switching to English, all show the English names as upstream.
 
 Pending in the Taiwan client:
 

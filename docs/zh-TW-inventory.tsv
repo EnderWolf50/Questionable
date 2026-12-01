@@ -1831,6 +1831,55 @@ bcda6a7d7d	Questionable/Data/QuestData.cs	147	translate	P1	Patch 7.3 Fantasia	Fa
 954cc6b2c8	Questionable/Data/TerritoryData.cs	69	preserve	-	{0} ({1})			
 75008c6f69	Questionable/Data/TerritoryData.cs	119	parser	-	QUESTBATTLE0			
 b4cc078a9a	Questionable/Data/TerritoryData.cs	121	parser	-	QUESTBATTLE1			
+f71dd3cbb1	Questionable/EnumNames.cs	12	translate	P1	Gladiator	Gladiator=劍術士#Addon:806:0	劍術士	
+97a670e297	Questionable/EnumNames.cs	13	translate	P1	Pugilist	Pugilist=格鬥士#Addon:807:0	格鬥士	
+f8154f5353	Questionable/EnumNames.cs	14	translate	P1	Marauder	Marauder=斧術士#Addon:808:0	斧術士	
+0237afdc61	Questionable/EnumNames.cs	15	translate	P1	Lancer	Lancer=槍術士#Addon:809:0	槍術士	
+ef2fdf3e1c	Questionable/EnumNames.cs	16	translate	P1	Archer	Archer=弓術士#Addon:810:0	弓術士	
+654ef71ac6	Questionable/EnumNames.cs	17	translate	P1	Conjurer	Conjurer=幻術士#Addon:811:0	幻術士	
+ee9b0cdfd8	Questionable/EnumNames.cs	18	translate	P1	Thaumaturge	Thaumaturge=咒術士#Addon:812:0	咒術士	
+bac0ed7660	Questionable/EnumNames.cs	19	translate	P1	Carpenter	Carpenter=木工師#Addon:813:0	木工師	
+d3e2e02909	Questionable/EnumNames.cs	20	translate	P1	Blacksmith	Blacksmith=鍛造師#Addon:814:0	鍛造師	
+a20959bc2d	Questionable/EnumNames.cs	21	translate	P1	Armorer	Armorer=甲冑師#Addon:815:0	甲冑師	
+92b12ebcc8	Questionable/EnumNames.cs	22	translate	P1	Goldsmith	Goldsmith=金工師#Addon:816:0	金工師	
+e8657fcb72	Questionable/EnumNames.cs	23	translate	P1	Leatherworker	Leatherworker=皮革師#Addon:817:0	皮革師	
+4bc5d5f305	Questionable/EnumNames.cs	24	translate	P1	Weaver	Weaver=裁縫師#Addon:818:0	裁縫師	
+bce520d8f3	Questionable/EnumNames.cs	25	translate	P1	Alchemist	Alchemist=鍊金術師#Addon:819:0	鍊金術師	
+ae31c7f8ee	Questionable/EnumNames.cs	26	translate	P1	Culinarian	Culinarian=烹調師#Addon:820:0	烹調師	
+c248259803	Questionable/EnumNames.cs	27	translate	P1	Miner	Miner=採掘師#Addon:821:0	採掘師	
+6ca4d62f01	Questionable/EnumNames.cs	28	translate	P1	Botanist	Botanist=園藝師#Addon:822:0	園藝師	
+9934a02d75	Questionable/EnumNames.cs	29	translate	P1	Fisher	Fisher=漁師#Addon:823:0	漁師	
+0baaed2ac7	Questionable/EnumNames.cs	30	translate	P1	Paladin	Paladin=騎士#ClassJob:19:0	騎士	
+e2e2598117	Questionable/EnumNames.cs	31	translate	P1	Monk	Monk=武僧#ClassJob:20:0	武僧	
+9d9919cfc9	Questionable/EnumNames.cs	32	translate	P1	Warrior	Warrior=戰士#ClassJob:21:0	戰士	
+4c22478393	Questionable/EnumNames.cs	33	translate	P1	Dragoon	Dragoon=龍騎士#ClassJob:22:0	龍騎士	
+4bf2cb3229	Questionable/EnumNames.cs	34	translate	P1	Bard	Bard=吟遊詩人#ClassJob:23:0	吟遊詩人	
+1c7470400f	Questionable/EnumNames.cs	35	translate	P1	White Mage	white mage=白魔道士#ClassJob:24:0	白魔道士	
+c864a8271e	Questionable/EnumNames.cs	36	translate	P1	Black Mage	black mage=黑魔道士#ClassJob:25:0	黑魔道士	
+3be31db2fe	Questionable/EnumNames.cs	37	translate	P1	Arcanist	Arcanist=巴術士#Addon:828:0	巴術士	
+8e7aa7bcc4	Questionable/EnumNames.cs	38	translate	P1	Summoner	Summoner=召喚士#ClassJob:27:0	召喚士	
+d3026c6f39	Questionable/EnumNames.cs	39	translate	P1	Scholar	Scholar=學者#Addon:8859:0	學者	
+108fff0b55	Questionable/EnumNames.cs	40	translate	P1	Rogue	Rogue=雙劍士#Addon:829:0	雙劍士	
+ba031965b3	Questionable/EnumNames.cs	41	translate	P1	Ninja	Ninja=忍者#ClassJob:30:0	忍者	
+0b089bdb02	Questionable/EnumNames.cs	42	translate	P1	Machinist	Machinist=機工士#Addon:1073:0	機工士	
+cf616cf63e	Questionable/EnumNames.cs	43	translate	P1	Dark Knight	Dark Knight=暗黑騎士#Addon:1071:0;Dark Knight=暗騎士#Item:7689:0	暗黑騎士	
+63d6faf028	Questionable/EnumNames.cs	44	translate	P1	Astrologian	Astrologian=占星術師#Addon:1072:0	占星術師	
+dbeefcc6e2	Questionable/EnumNames.cs	45	translate	P1	Samurai	Samurai=武士#ClassJob:34:0	武士	
+63765dae75	Questionable/EnumNames.cs	46	translate	P1	Red Mage	red mage=赤魔道士#ClassJob:35:0	赤魔道士	
+1b9b5fef65	Questionable/EnumNames.cs	47	translate	P1	Blue Mage	blue mage=青魔道士#ClassJob:36:0	青魔道士	
+7dd2c2eb8f	Questionable/EnumNames.cs	48	translate	P1	Gunbreaker	Gunbreaker=絕槍戰士#ClassJob:37:0	絕槍戰士	
+acc38bd973	Questionable/EnumNames.cs	49	translate	P1	Dancer	Dancer=舞者#ClassJob:38:0	舞者	
+282579a01c	Questionable/EnumNames.cs	50	translate	P1	Reaper	Reaper=奪魂者#ClassJob:39:0	奪魂者	
+e357563b4c	Questionable/EnumNames.cs	51	translate	P1	Sage	Sage=賢者#ClassJob:40:0	賢者	
+7771a9eaa8	Questionable/EnumNames.cs	52	translate	P1	Viper	Viper=毒蛇劍士#ClassJob:41:0	毒蛇劍士	
+7ff87d4df9	Questionable/EnumNames.cs	53	translate	P1	Pictomancer	Pictomancer=繪靈法師#ClassJob:42:0	繪靈法師	
+ed634be988	Questionable/EnumNames.cs	59	translate	P1	A Realm Reborn	A Realm Reborn=新生艾奧傑亞#Addon:5752:0;A Realm Reborn=新生之章#Addon:8161:0	新生艾奧傑亞	user's rendering (kept_decisions row 355)
+8dc3271ca1	Questionable/EnumNames.cs	60	translate	P1	Heavensward	Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0	蒼天伊修加爾德	user's rendering (kept_decisions row 386)
+10916374c6	Questionable/EnumNames.cs	61	translate	P1	Stormblood	Stormblood=紅蓮解放者#Addon:5754:0;Stormblood=紅蓮之章#Addon:8137:0	紅蓮解放者	user's rendering (kept_decisions row 402)
+cc76806487	Questionable/EnumNames.cs	62	translate	P1	Shadowbringers	!Shadowbringers=漆黑之章#Addon:8156:0	漆黑反叛者	user's rendering (kept_decisions row 399); the 漆黑之章 match is the chapter name
+48c785059c	Questionable/EnumNames.cs	63	translate	P1	Endwalker	!Endwalker=曉月之章#Addon:8160:0	曉月之終途	user's rendering (kept_decisions row 376); the 曉月之章 match is the chapter name
+c644e3fe9a	Questionable/EnumNames.cs	64	translate	P1	Dawntrail	!Dawntrail=黃金之章#Addon:8175:0	黃金遺產	user's rendering (kept_decisions row 370); the 黃金之章 match is the chapter name
+ed828424ae	Questionable/EnumNames.cs	71	internal-id	-	###			
 6104cf862f	Questionable/External/ArtisanIpc.cs	17	preserve	-	Artisan.CraftItem			
 ad16dd46f2	Questionable/External/ArtisanIpc.cs	18	preserve	-	Artisan.GetEnduranceStatus			
 f55bed1f50	Questionable/External/ArtisanIpc.cs	25	log	-	Attempting to craft {Quantity} items with recipe {RecipeId} with Artisan			
@@ -2196,21 +2245,22 @@ ac4a6f836e	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	95	prese
 ce7a19f20c	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	98	translate	P1	You can override the settings for each individual dungeon/trial:	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	你可以覆寫每個迷宮／討伐殲滅戰的個別設定：	
 0b89137664	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	112	internal-id	-	DutyConfiguration			
 32306a6c5d	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	121	preserve	-	{0} ({1}/{2})			
-3b50479f1c	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	138	internal-id	-	Duties{0}			
-2ddc026518	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	141	translate	P1	Name		名稱	
-78af12a574	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	142	translate	P1	Options		選項	
-f30f2aa943	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	173	translate	P1	TerritoryId: {0}		TerritoryId：{0}	
-3bbcf664d1	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	174	translate	P1	ContentFinderConditionId: {0}		ContentFinderConditionId：{0}	
-cf6224c567	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	179	translate	P1	This duty is not supported by AutoDuty		AutoDuty 不支援此副本	
-b9c37a618e	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	187	internal-id	-				
-f8ae973bf4	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	247	translate	P1	Enable All		全部啟用	
-8067dd36f0	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	266	translate	P1	Enable all of the duties, use at your own risk.		啟用所有副本，使用風險自負。	
-ae634661ae	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	274	translate	P1	Export to clipboard		匯出至剪貼簿	
-b3081b4de1	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	277	preserve	-	{0}{1}			
-f6af6eca1b	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	279	preserve	-	{0}{1}			
-10d7cd608d	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	292	translate	P1	Import from Clipboard		從剪貼簿匯入	
-2ef34f76bc	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	319	translate	P1	Reset to default		重設為預設值	
-7d87921cde	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	328	translate	P1	Hold CTRL to enable this button.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 CTRL 以啟用此按鈕。	
+6566b41f26	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	124	preserve	-	{0} ({1}/{2})			
+3b50479f1c	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	141	internal-id	-	Duties{0}			
+2ddc026518	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	144	translate	P1	Name		名稱	
+78af12a574	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	145	translate	P1	Options		選項	
+f30f2aa943	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	176	translate	P1	TerritoryId: {0}		TerritoryId：{0}	
+3bbcf664d1	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	177	translate	P1	ContentFinderConditionId: {0}		ContentFinderConditionId：{0}	
+cf6224c567	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	182	translate	P1	This duty is not supported by AutoDuty		AutoDuty 不支援此副本	
+b9c37a618e	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	190	internal-id	-				
+f8ae973bf4	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	250	translate	P1	Enable All		全部啟用	
+8067dd36f0	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	269	translate	P1	Enable all of the duties, use at your own risk.		啟用所有副本，使用風險自負。	
+ae634661ae	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	277	translate	P1	Export to clipboard		匯出至剪貼簿	
+b3081b4de1	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	280	preserve	-	{0}{1}			
+f6af6eca1b	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	282	preserve	-	{0}{1}			
+10d7cd608d	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	295	translate	P1	Import from Clipboard		從剪貼簿匯入	
+2ef34f76bc	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	322	translate	P1	Reset to default		重設為預設值	
+7d87921cde	Questionable/Windows/ConfigComponents/DutyConfigComponent.cs	331	translate	P1	Hold CTRL to enable this button.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 CTRL 以啟用此按鈕。	
 ad07d7d87a	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	19	translate	P1	Mount Roulette	Mount Roulette=隨機坐騎#GeneralAction:9:0	隨機坐騎	
 af2ec8af47	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	20	translate	P1	Auto (highest level/item level)	Item Level=等級#Addon:5433:0;Item Level=物品品級#Addon:7873:0	自動（最高等級／物品品級）	
 ab78edf30c	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	27	translate	P1	None		無	
@@ -2364,37 +2414,40 @@ dc7ba0a05d	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent
 ccc14e9507	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	378	internal-id	-	Uldah			
 aa305557fe	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	388	internal-id	-	Uldah			
 d0d4761348	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	404	preserve	-	{0} ({1}/{2})			
+6643b003fb	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	408	preserve	-	{0} ({1}/{2})			
 f86a4d240f	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	415	internal-id	-	Duties{0}	Duties=特殊技能#Addon:15793:0		
 fc8dc73d34	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	432	translate	P1	Class/Job Quests ({0}/{1})	Class/Job=職業#Addon:294:0;Class/Job=按職業排序#Addon:13992:0;Class/Job=職業名#Addon:14108:0;Quests=任務#Addon:454:0	職業任務（{0}/{1}）	
 e8793af780	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	458	preserve	-	 / {0}			
 98b27e24e3	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	461	preserve	-	{0} ({1}/{2})			
-bb3049d7a4	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	472	internal-id	-	JobQuests{0}			
-0fdf7f9cf2	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	489	translate	P1	Role Quests ({0}/{1})	Role=職能#Addon:2206:0;Role=職能特性#Addon:3288:0;Role=額外技能#Addon:5536:0;Role=職能技能#Addon:8575:0;Quests=任務#Addon:454:0	職能任務（{0}/{1}）	
-64dfd3f9f9	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	502	preserve	-	{0} ({1}/{2})			
-3993359f41	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	503	internal-id	-	Role_{0}			
-b20232fd7f	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	513	internal-id	-	RoleQuests{0}			
-8d2da670b5	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	527	translate	P1	General Role Quests ({0}/{1})	Role=職能#Addon:2206:0;Role=職能特性#Addon:3288:0;Role=額外技能#Addon:5536:0;Role=職能技能#Addon:8575:0;Quests=任務#Addon:454:0	通用職能任務（{0}/{1}）	
-1aadb9dc02	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	528	preserve	-	Role_General			
-53668095ef	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	538	preserve	-	RoleQuestsGeneral			
-7a91c84a83	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	553	translate	P1	Other Quests ({0}/{1})	Quests=任務#Addon:454:0	其他任務（{0}/{1}）	
-560082b715	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	564	preserve	-	{0} ({1}/{2})			
-fd051eef7d	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	565	internal-id	-	Other_{0}			
-78a3a11d61	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	575	internal-id	-	Other{0}			
-073a06855a	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	593	translate	P1	Quest	Quest=任務#Addon:12723:0	任務	
-65384e9c66	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	594	translate	P1	Options		選項	
-5e11e70105	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	621	translate	P1	TerritoryId: {0}		TerritoryId：{0}	
-b7408c021c	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	622	translate	P1	ContentFinderConditionId: {0}		ContentFinderConditionId：{0}	
-41be26fb56	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	628	translate	P1	Questionable doesn't include support for this quest.		Questionable 不支援此任務。	
-dfe8d1584f	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	637	internal-id	-				
-1062603196	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	659	internal-id	-	DutyConfiguration			
-c70f943698	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	663	translate	P1	Enable All		全部啟用	
-882ce5ff7c	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	679	translate	P1	Enable all of the quest battles, use at your own risk.	Quest Battles=任務戰鬥#Addon:2274:0	啟用所有任務戰鬥，使用風險自負。	
-ecddbd1d48	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	687	translate	P1	Export to clipboard		匯出至剪貼簿	
-8778d55e52	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	690	preserve	-	{0}{1}			
-f905362dbd	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	692	preserve	-	{0}{1}			
-ce9965a468	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	705	translate	P1	Import from Clipboard		從剪貼簿匯入	
-7457d8d19b	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	734	translate	P1	Reset to default		重設為預設值	
-d5c1dbc490	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	743	translate	P1	Hold CTRL to enable this button.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 CTRL 以啟用此按鈕。	
+943f8a5025	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	462	preserve	-	{0} / {1}			
+4621873264	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	466	preserve	-	{0} ({1}/{2})			
+bb3049d7a4	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	473	internal-id	-	JobQuests{0}			
+0fdf7f9cf2	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	490	translate	P1	Role Quests ({0}/{1})	Role=職能#Addon:2206:0;Role=職能特性#Addon:3288:0;Role=額外技能#Addon:5536:0;Role=職能技能#Addon:8575:0;Quests=任務#Addon:454:0	職能任務（{0}/{1}）	
+64dfd3f9f9	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	503	preserve	-	{0} ({1}/{2})			
+3993359f41	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	504	internal-id	-	Role_{0}			
+b20232fd7f	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	514	internal-id	-	RoleQuests{0}			
+8d2da670b5	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	528	translate	P1	General Role Quests ({0}/{1})	Role=職能#Addon:2206:0;Role=職能特性#Addon:3288:0;Role=額外技能#Addon:5536:0;Role=職能技能#Addon:8575:0;Quests=任務#Addon:454:0	通用職能任務（{0}/{1}）	
+1aadb9dc02	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	529	preserve	-	Role_General			
+53668095ef	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	539	preserve	-	RoleQuestsGeneral			
+7a91c84a83	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	554	translate	P1	Other Quests ({0}/{1})	Quests=任務#Addon:454:0	其他任務（{0}/{1}）	
+560082b715	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	565	preserve	-	{0} ({1}/{2})			
+fd051eef7d	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	566	internal-id	-	Other_{0}			
+78a3a11d61	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	576	internal-id	-	Other{0}			
+073a06855a	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	594	translate	P1	Quest	Quest=任務#Addon:12723:0	任務	
+65384e9c66	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	595	translate	P1	Options		選項	
+5e11e70105	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	622	translate	P1	TerritoryId: {0}		TerritoryId：{0}	
+b7408c021c	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	623	translate	P1	ContentFinderConditionId: {0}		ContentFinderConditionId：{0}	
+41be26fb56	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	629	translate	P1	Questionable doesn't include support for this quest.		Questionable 不支援此任務。	
+dfe8d1584f	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	638	internal-id	-				
+1062603196	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	660	internal-id	-	DutyConfiguration			
+c70f943698	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	664	translate	P1	Enable All		全部啟用	
+882ce5ff7c	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	680	translate	P1	Enable all of the quest battles, use at your own risk.	Quest Battles=任務戰鬥#Addon:2274:0	啟用所有任務戰鬥，使用風險自負。	
+ecddbd1d48	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	688	translate	P1	Export to clipboard		匯出至剪貼簿	
+8778d55e52	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	691	preserve	-	{0}{1}			
+f905362dbd	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	693	preserve	-	{0}{1}			
+ce9965a468	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	706	translate	P1	Import from Clipboard		從剪貼簿匯入	
+7457d8d19b	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	735	translate	P1	Reset to default		重設為預設值	
+d5c1dbc490	Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs	744	translate	P1	Hold CTRL to enable this button.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	按住 CTRL 以啟用此按鈕。	
 8896b4dde2	Questionable/Windows/ConfigComponents/StopConditionComponent.cs	61	translate	P1	Stop		停止	
 4476a4e90c	Questionable/Windows/ConfigComponents/StopConditionComponent.cs	66	translate	P1	Stop Questionable when any of the conditions below are met		符合下列任一條件時停止 Questionable	
 c40635892a	Questionable/Windows/ConfigComponents/StopConditionComponent.cs	77	translate	P1	Stop when character level reaches:		角色等級達到以下數值時停止：	

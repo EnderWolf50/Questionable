@@ -120,6 +120,9 @@ internal sealed class DutyConfigComponent : ConfigComponent
             string headerText = totalCount > 0
                 ? $"{expansion.ToFriendlyString()} ({enabledCount}/{totalCount})"
                 : expansion.ToFriendlyString();
+            string headerDisplayText = totalCount > 0
+                ? $"{EnumNames.Of(expansion)} ({enabledCount}/{totalCount})"
+                : EnumNames.Of(expansion);
 
             string expansionKey = expansion.ToString();
 
@@ -127,7 +130,7 @@ internal sealed class DutyConfigComponent : ConfigComponent
 
             ImGui.SetNextItemOpen(isHeaderOpen, ImGuiCond.Always);
 
-            if (ImGui.CollapsingHeader(headerText))
+            if (ImGui.CollapsingHeader(EnumNames.Label(headerText, headerDisplayText)))
             {
                 if (!Configuration.Duties.ExpansionHeaderStates.GetValueOrDefault(expansionKey, false))
                 {

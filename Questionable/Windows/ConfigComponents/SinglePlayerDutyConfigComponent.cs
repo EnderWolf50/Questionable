@@ -405,7 +405,7 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
                 string expansionKey = expansion.ToString();
                 bool isExpansionHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(expansionKey, false);
                 ImGui.SetNextItemOpen(isExpansionHeaderOpen, ImGuiCond.Always);
-                if (ImGui.CollapsingHeader(expansionHeaderText))
+                if (ImGui.CollapsingHeader(EnumNames.Label(expansionHeaderText, $"{EnumNames.Of(expansion)} ({enabledCount}/{totalCountForExpansion})")))
                 {
                     if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(expansionKey, false))
                     {
@@ -459,10 +459,11 @@ internal sealed class SinglePlayerDutyConfigComponent : ConfigComponent
 
                 var (enabledCount, totalCountForJob) = GetQuestBattleCounts(dutyInfos);
                 string jobHeaderText = $"{jobName} ({enabledCount}/{totalCountForJob})";
+                string jobDisplayName = classJob.IsClass() ? $"{EnumNames.Of(classJob)} / {EnumNames.Of(classJob.AsJob())}" : EnumNames.Of(classJob);
                 string jobKey = classJob.ToString();
                 bool isJobHeaderOpen = Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(jobKey, false);
                 ImGui.SetNextItemOpen(isJobHeaderOpen, ImGuiCond.Always);
-                if (ImGui.CollapsingHeader(jobHeaderText))
+                if (ImGui.CollapsingHeader(EnumNames.Label(jobHeaderText, $"{jobDisplayName} ({enabledCount}/{totalCountForJob})")))
                 {
                     if (!Configuration.SinglePlayerDuties.HeaderStates.GetValueOrDefault(jobKey, false))
                     {

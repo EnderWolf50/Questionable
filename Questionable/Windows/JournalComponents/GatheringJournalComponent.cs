@@ -179,7 +179,7 @@ internal sealed class GatheringJournalComponent
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
 
-        bool open = ImGui.TreeNodeEx(expansion.Expansion.ExpansionVersion.ToFriendlyString(),
+        bool open = ImGui.TreeNodeEx(EnumNames.Label(expansion.Expansion.ExpansionVersion.ToFriendlyString(), EnumNames.Of(expansion.Expansion.ExpansionVersion)),
             ImGuiTreeNodeFlags.SpanFullWidth);
 
         ImGui.TableNextColumn();

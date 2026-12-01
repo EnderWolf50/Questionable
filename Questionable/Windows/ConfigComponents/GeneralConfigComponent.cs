@@ -65,7 +65,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             .OrderBy(x => sortedClassJobs.IndexOf(x))
             .ToList();
         _classJobIds = DefaultClassJobs.Select(x => x.ClassJob).Concat(classJobs).ToArray();
-        _classJobNames = DefaultClassJobs.Select(x => x.Name).Concat(classJobs.Select(x => x.ToFriendlyString())).ToArray();
+        _classJobNames = DefaultClassJobs.Select(x => x.Name).Concat(classJobs.Select(x => EnumNames.Of(x))).ToArray();
 
         var craftJobs = Enum.GetValues<EClassJob>()
             .Where(x => x != EClassJob.Adventurer)
@@ -73,7 +73,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             .OrderBy(x => sortedClassJobs.IndexOf(x))
             .ToList();
         _craftJobIds = craftJobs.ToArray();
-        _craftJobNames = craftJobs.Select(x => x.ToFriendlyString()).ToArray();
+        _craftJobNames = craftJobs.Select(x => EnumNames.Of(x)).ToArray();
 
         var gatherJobs = Enum.GetValues<EClassJob>()
             .Where(x => x != EClassJob.Adventurer)
@@ -81,7 +81,7 @@ internal sealed class GeneralConfigComponent : ConfigComponent
             .OrderBy(x => sortedClassJobs.IndexOf(x))
             .ToList();
         _gatherJobIds = gatherJobs.ToArray();
-        _gatherJobNames = gatherJobs.Select(x => x.ToFriendlyString()).ToArray();
+        _gatherJobNames = gatherJobs.Select(x => EnumNames.Of(x)).ToArray();
     }
 
     public override void DrawTab()

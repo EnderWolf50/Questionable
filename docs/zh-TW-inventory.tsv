@@ -2159,17 +2159,17 @@ b4cbc19e60	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	80	tran
 a19013f9f1	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	96	translate	P1	Show Tracked Quests	Quests=任務#Addon:454:0	顯示追蹤中的任務	
 4215ec39a7	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	101	translate	P1	Show Accepted/Complete Daily Quests	!Complete=已完成#Addon:453:0;!Complete=完成#Addon:472:0;!Complete=圓滿達成#Addon:3930:0;!Complete=結束#Addon:6167:0;!Complete=已達成#Addon:8909:0;!Complete=達成#Addon:12441:0;Daily Quests=日常任務#Addon:102442:0	顯示已接受／已完成的日常任務	
 0de54211c5	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	106	translate	P1	Show Director info		顯示 Director 資訊	
-3ee0ff9a72	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	111	translate	P1	Show Action Manager		顯示 Action Manager	
+3ee0ff9a72	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	111	translate	P1	Show Action Manager		顯示技能管理器	
 343bc28765	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	116	translate	P1	Show NG+ Chapter		顯示昔日重現模式的章節	
 b30cd59461	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	126	translate	P1	AutoDuty Settings		AutoDuty 設定	
-a66e36a95d	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	131	translate	P1	Use Pre-Loop/Loop/Post-Loop settings		使用 Pre-Loop／Loop／Post-Loop 設定	
+a66e36a95d	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	131	translate	P1	Use Pre-Loop/Loop/Post-Loop settings		使用迴圈前／迴圈／迴圈後設定	
 56c88e3193	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	139	translate	P1	Typically, the loop settings for AutoDuty are disabled when running dungeons with Questionable, since they can cause issues (or even shut down your PC).	!PC=其他玩家#Addon:13145:0	使用 Questionable 跑迷宮時，通常會停用 AutoDuty 的迴圈設定，因為它們可能造成問題（甚至讓你的電腦關機）。	
 bcccd3311e	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	143	translate	P1	Quest/Interaction Skips	Quest=任務#Addon:12723:0	任務／互動略過	
 db1382b9bf	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	147	translate	P1	Don't pick up aether currents/aether current quests	Aether Currents=風脈泉#Addon:2445:0;aether current=風脈泉#EObjName:2005536:0;aether current=乙太奔流#EObjName:2011758:0	不感應風脈泉，也不接取風脈泉任務	
 91ac25d6ba	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	154	translate	P1	If not done during the MSQ by Questionable, you have to manually pick up any missed aether currents/quests. There is no way to automatically pick up all missing aether currents.	Aether Currents=風脈泉#Addon:2445:0	若 Questionable 進行主線任務時沒有處理，你必須手動感應漏掉的風脈泉、接取漏掉的任務。無法自動感應所有漏掉的風脈泉。	
 4b698a9809	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	157	translate	P1	Don't pick up class/job/role quests	Job/Role Quests=職業任務#AchievementCategory:77:0	不接取職業任務／職能任務	
 0a6146ee0d	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	164	translate	P1	Class and job skills for A Realm Reborn, Heavensward and (for the Lv70 skills) Stormblood are locked behind quests. Not recommended if you plan on queueing for instances with duty finder/party finder.	Class=修理職業#Addon:869:0;Class=職業#Addon:1008:0;Class=種類#Addon:1882:0;Class=職業技能#Addon:8579:0;A Realm Reborn=新生艾奧傑亞#Addon:5752:0;A Realm Reborn=新生之章#Addon:8161:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0;Stormblood=紅蓮解放者#Addon:5754:0;Stormblood=紅蓮之章#Addon:8137:0;Duty Finder=任務搜尋器#Addon:2500:0;Duty Finder=正在申請參加任務#Addon:2832:0;Party Finder=隊員招募#Addon:2201:0	新生艾奧傑亞與蒼天伊修加爾德的職業與特職技能，以及紅蓮解放者的 Lv70 職業與特職技能，都需要透過任務解鎖。如果你打算用任務搜尋器／隊員招募排副本，不建議啟用。	
-89b25a2319	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	167	translate	P1	Don't pick up ARR hard mode primal quests		不接取 ARR 真蠻神任務	
+89b25a2319	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	167	translate	P1	Don't pick up ARR hard mode primal quests		不接取新生艾奧傑亞真蠻神任務	
 bdfb0b1c09	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	174	translate	P1	Hard mode Ifrit/Garuda/Titan are required for the Patch 2.5 quest 'Good Intentions' and to start Heavensward.	Good Intentions=艾奧傑亞的支柱#Quest:65899:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0	2.5 版任務「艾奧傑亞的支柱」與開始蒼天伊修加爾德都需要完成真 伊弗利特／迦樓羅／泰坦。	
 31f2a09a5a	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	177	translate	P1	Don't pick up Crystal Tower quests	Crystal Tower=水晶塔#PlaceName:420:0	不接取水晶塔任務	
 34fa949ac7	Questionable/Windows/ConfigComponents/DebugConfigComponent.cs	184	translate	P1	Crystal Tower raids are required for the Patch 2.55 quest 'A Time to Every Purpose' and to start Heavensward.	Crystal Tower=水晶塔#PlaceName:420:0;A Time to Every Purpose=慶功會為誰而開#Quest:65961:0;Heavensward=蒼天伊修加爾德#Addon:5753:0;Heavensward=蒼天之章#Addon:8138:0	2.55 版任務「慶功會為誰而開」與開始蒼天伊修加爾德都需要完成水晶塔大型任務。	
@@ -2236,7 +2236,7 @@ fa0ccab7cd	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	199	t
 437864acd8	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	207	translate	P1	Questing		任務	
 2c59e29d29	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	211	translate	P1	Automatically configure TextAdvance with the recommended settings	!Recommended Settings=推薦獎勵設定#Addon:13969:0	自動將建議設定套用至 TextAdvance	
 529057b9a2	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	219	translate	P1	Unlock certain optional dungeons and raids (instead of waiting for completion)		解鎖部分非必要的迷宮與大型任務（而不是等待完成）	
-678f638a3d	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	235	translate	P1	Questionable automatically picks up some optional quests (e.g. for aether currents, or the ARR alliance raids).	Aether Currents=風脈泉#Addon:2445:0;Alliance Raids=團隊任務#ContentRoulette:15:1	Questionable 會自動接取部分非必要任務（例如風脈泉任務，或 ARR 的團隊任務）。	
+678f638a3d	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	235	translate	P1	Questionable automatically picks up some optional quests (e.g. for aether currents, or the ARR alliance raids).	Aether Currents=風脈泉#Addon:2445:0;Alliance Raids=團隊任務#ContentRoulette:15:1	Questionable 會自動接取部分非必要任務（例如風脈泉任務，或新生艾奧傑亞的團隊任務）。	
 6eb2ef19e5	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	236	translate	P1	If this setting is enabled, Questionable will continue with other quests, instead of waiting for manual completion of the duty.		啟用此設定時，Questionable 會繼續其他任務，而不是等待你手動完成該副本。	
 7e99e0a692	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	239	translate	P1	This affects the following dungeons and raids:		這會影響以下迷宮與大型任務：	
 6f4f97a636	Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs	244	preserve	-	{0}			
@@ -2296,7 +2296,7 @@ e1b50fa16e	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	115	pr
 12c1ff1c36	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	120	preserve	-	https://github.com/PunishXIV/PandorasBox			
 dbd05b49f0	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	121	preserve	-	https://puni.sh/api/plugins			
 89d3535db2	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	122	preserve	-	/pandora			
-2c6b44708b	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	124	translate	P1	'Auto Active Time Maneuver' enabled	!ACTIVE TIME MANEUVER=動態演練#Addon:1102:0	已啟用「Auto Active Time Maneuver」	
+2c6b44708b	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	124	translate	P1	'Auto Active Time Maneuver' enabled	!ACTIVE TIME MANEUVER=動態演練#Addon:1102:0	已啟用「自動完成 QTE」	
 b2bf9354bd	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	125	translate	P1	"Automatically completes active time maneuvers in\nsingle player instances, trials and raids"""		在單人副本、討伐殲滅戰與大型任務中\n自動完成動態演練	
 68b8853eb3	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	131	preserve	-	NotificationMaster			
 c40a0cb5b3	Questionable/Windows/ConfigComponents/PluginConfigComponent.cs	132	preserve	-	NotificationMaster			
@@ -2535,7 +2535,7 @@ db6bac7ace	Questionable/Windows/PriorityWindow.cs	25	internal-id	-	qst:priority:
 9e308fb362	Questionable/Windows/PriorityWindow.cs	71	translate	P1	Explanation		說明	
 dd6bc26aa1	Questionable/Windows/PriorityWindow.cs	74	translate	P1	Questionable will generally try to do:		Questionable 通常會依序嘗試進行：	
 3e9a50fc5a	Questionable/Windows/PriorityWindow.cs	75	translate	P1	Priority quests added below, in order		下方加入的優先任務，依順序進行	
-8d6d2141ab	Questionable/Windows/PriorityWindow.cs	76	translate	P1	'Priority' quests: class quests, ARR primals, ARR raids		「優先」任務：職業任務、ARR 蠻神、ARR 大型任務	
+8d6d2141ab	Questionable/Windows/PriorityWindow.cs	76	translate	P1	'Priority' quests: class quests, ARR primals, ARR raids		「優先」任務：職業任務、新生艾奧傑亞蠻神、新生艾奧傑亞大型任務	
 1edddcc136	Questionable/Windows/PriorityWindow.cs	78	translate	P1	Supported quests in your 'To-Do list'\n(quests from your Quest Journal that are always on-screen)	Quest=任務#Addon:12723:0;Journal=日誌#Addon:450:0	你「待辦清單」中受支援的任務\n（任務日誌中一律顯示在畫面上的任務）	
 aaa2f8ca05	Questionable/Windows/PriorityWindow.cs	79	translate	P1	MSQ quest (if available, unless it is marked as 'ignored'\nin your Journal)	Journal=日誌#Addon:450:0	主線任務（若可接取，除非在日誌中\n標記為「忽略」）	
 67ed493de4	Questionable/Windows/PriorityWindow.cs	81	translate	P1	If you don't have any active MSQ quest and there is no Priority Quest added here, it will always try to pick up the next quest in the MSQ first.	Quest=任務#Addon:12723:0	若你沒有進行中的主線任務，且此處未加入優先任務，它一律會先嘗試接取主線任務的下一個任務。	

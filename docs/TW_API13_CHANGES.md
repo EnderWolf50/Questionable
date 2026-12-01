@@ -27,6 +27,7 @@ The base was checked for the usual Taiwan failure patterns, and none fails:
 - Every row read in a constructor exists in the Taiwan data with text: `Addon` 196, 3406, 102686, 102434, 2090 and `LogMessage` 5574, 1318, 1314, 7728, 709, 579 (for example `LogMessage` 1318 reads 劇情被中斷。).
 - Signatures: `python scripts/sigscan.py Questionable` in the home repo found 1 pattern, the mandatory camera hook in `Questionable/Functions/CameraFunctions.cs:37`, with 1 match. All 1,693 `MemberFunction` and `StaticAddress` signatures in the Taiwan `FFXIVClientStructs.dll` also match the Taiwan executable.
 - Traditional Chinese gap round (2026-12-01): the seasonal event names in `Questionable/Windows/QuestComponents/EventInfoComponent.cs` go through `Loc.T` where they are drawn (Blunderville, All Saints' Wake and The Rising take the Taiwan names in the item names 金碟巨豆中心勝者王冠, 管弦樂琴樂譜：守護天節 and 新生祭宣傳海報), and the journal's default disable reason `<no reason specified>` (`QuestJournalComponent.cs`) is wrapped. The catalog has 417 entries.
+- Traditional Chinese kept-English decisions (2026-12-01): replaced the kept English `Action Manager`, `ARR`, `Auto Active Time Maneuver`, `Pre-Loop`, `Loop` and `Post-Loop` inside translated labels in `Questionable/Localization/zh-TW.json` with `技能管理器`, `新生艾奧傑亞`, `自動完成 QTE`, `迴圈前`, `迴圈` and `迴圈後`.
 
 ## Build and package
 
@@ -53,6 +54,8 @@ Last verified build: 2026-11-27, commit `34735346f` (the base; the branch adds o
 Confirmed in game: none.
 
 Pending for the gap round: with Dalamud's language `tw`, check that the event list in the Questing window shows 金碟巨豆中心, 守護天節 2025 and 新生祭 2025 while those events run, and that a disabled quest without a comment shows <未指定原因> in the journal; with English, the same places show English.
+
+Pending for kept-English decisions: with Dalamud's language `tw`, check that the Advanced, General, Plugins config tabs and the Priority window show 技能管理器, 新生艾奧傑亞, 自動完成 QTE, and 迴圈前／迴圈／迴圈後; with English, they show the original English.
 
 Pending in the Taiwan client:
 
